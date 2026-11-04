@@ -37,10 +37,10 @@
  <div class="crumbs"><a href="index.html">Brand Center</a> / Templates</div>
  <h1>Templates and downloads</h1>
  <p class="lead">Start from an approved template and the logo, fonts, and colors are already right. Pick what you're making.</p>
- <div class="meta"><span>14 template sets</span><span>Updated October 7, 2026</span></div>
+ <div class="meta"><span>14 template sets</span><span>Updated November 3, 2026</span></div>
 </div></header>
 <div class="wrap" style="padding:24px clamp(16px,3vw,32px) 56px">
- <div class="callout" style="margin-bottom:20px"><b>Templates are on the way.</b> Canva links will be added here as each set is approved. Need something sooner? <a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20template%20request">Request a template</a> and we'll help.</div>
+ <div class="callout" style="margin-bottom:20px"><b>Presentation templates are ready.</b> Other sets are on the way, and Canva links will be added here as each is approved. Need something sooner? <a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20template%20request">Request a template</a> and we'll help.</div>
  <div class="filters" role="group" aria-label="Filter templates">
   <b>Show:</b>
   <button class="chip" type="button" data-g="all" aria-pressed="true">All</button>
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 const T=[
  ['flyers','Flyers','print','Event and announcement flyers. English and bilingual versions.','8.5 × 11 in','p'],
  ['social','Social media','digital','Feed posts, stories, and covers for Instagram and Facebook.','1080 × 1350 px','s'],
- ['presentations','Presentations','office','Title, section, content, and closing slides.','16:9','w'],
+ ['presentations','Presentations','office','Data, showcase, proposal, and general decks for PowerPoint and Google Slides.','16:9','w'],
  ['letterhead','Letterhead','office','District and school letterhead for Google Docs and Word.','8.5 × 11 in','l'],
  ['reports','Reports','office','Covers and inside pages for reports and plans.','8.5 × 11 in','p'],
  ['newsletters','Newsletters','digital','Email and printable newsletters for families.','600 px email','l'],
@@ -81,9 +81,9 @@ const WF={p:'width:58%;aspect-ratio:8.5/11',s:'width:56%;aspect-ratio:4/5',w:'wi
 const bars=t=>t==='e'?'<i style="height:10px;width:50%"></i><i style="height:6px;width:70%"></i><i class="b" style="height:6px;width:30%"></i>':t==='l'?'<i class="b" style="height:12px;width:40%"></i><i style="height:5px"></i><i style="height:5px"></i><i style="height:5px;width:70%"></i><i class="r" style="height:3px;margin-top:auto"></i>':'<i class="b" style="flex:1"></i><i style="height:12px;width:80%"></i><i style="height:6px;width:60%"></i>';
 let g='all';
 function draw(){document.getElementById('tpls').innerHTML=T.filter(t=>g==='all'||t[2]===g).map(([id,n,grp,d,sz,sh])=>`
- <article class="tpl" id="${id}"><div class="mock"><span class="tag ${id==='email-signatures'?'ava':'soon'}">${id==='email-signatures'?'Ready to use':'Preview coming soon'}</span><div class="wf" style="${WF[sh]}" aria-hidden="true">${bars(sh)}</div></div>
+ <article class="tpl" id="${id}"><div class="mock" ${id==='presentations'?'style="padding:0"':''}><span class="tag ${id==='email-signatures'||id==='presentations'?'ava':'soon'}">${id==='email-signatures'?'Ready to use':id==='presentations'?'Ready to use':'Preview coming soon'}</span>${id==='presentations'?'<img src="../templates/presentations/thumbs/data-clean/01.jpg" alt="Preview of the data presentation template cover" width="640" height="360" style="width:100%;height:auto">':`<div class="wf" style="${WF[sh]}" aria-hidden="true">${bars(sh)}</div>`}</div>
  <div class="bd"><h3>${n}</h3><p>${d}</p><span class="small muted">${sz} · <span class="tag ava">Available</span></span>
- <div class="actions">${id==='email-signatures'?'<a class="btn sm" href="../email-signature-generator.html">Open signature generator</a>':'<a class="btn sm" role="link" aria-disabled="true" title="Canva link coming soon">Open in Canva</a>'}<a class="btn ghost sm" href="mailto:teo.lopez@oxnardunion.org?subject=${encodeURIComponent('Brand Center: '+n+' template request')}">Request</a></div></div></article>`).join('');}
+ <div class="actions">${id==='email-signatures'?'<a class="btn sm" href="../email-signature-generator.html">Open signature generator</a>':id==='presentations'?'<a class="btn sm" href="presentations.html">Browse templates</a>':'<a class="btn sm" role="link" aria-disabled="true" title="Canva link coming soon">Open in Canva</a>'}<a class="btn ghost sm" href="mailto:teo.lopez@oxnardunion.org?subject=${encodeURIComponent('Brand Center: '+n+' template request')}">Request</a></div></div></article>`).join('');}
 document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{g=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
 draw();
 if(location.hash){const el=document.querySelector(location.hash);if(el){el.scrollIntoView();el.style.outline='3px solid var(--red)';el.style.outlineOffset='3px'}}

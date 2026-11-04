@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Presentation templates · OUHSD Brand Center</title>
+<meta name="description" content="Branded slide templates for PowerPoint and Google Slides: show data, showcase your work, propose something new, or build a general presentation.">
+<meta name="theme-color" content="#0033A1">
+<link rel="icon" href="assets/district/logos/png/logo-stacked-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/bc.css">
+<style>
+ .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+ .pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+ .pcard .cover{position:relative;display:block;padding:0;border:0;background:var(--panel-2);cursor:pointer;width:100%}
+ .pcard .cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+ .pcard .cover .tag{position:absolute;top:10px;left:10px;background:var(--panel);color:var(--fg);box-shadow:var(--shadow)}
+ .pcard .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 8px 0}
+ .pcard .strip button{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel-2);cursor:pointer;line-height:0}
+ .pcard .strip img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+ .pcard .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+ .pcard h3{margin:0;font-size:1.05rem}
+ .pcard p{margin:0;font-size:14px;color:var(--muted)}
+ .pcard .best{font-size:14px}
+ .pcard .actions{margin-top:auto;padding-top:6px}
+ dialog.pv{width:min(1120px,94vw);max-height:90vh;padding:0;border:1px solid var(--line-2);border-radius:18px;background:var(--panel);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+ dialog.pv::backdrop{background:rgba(8,14,30,.6)}
+ dialog.pv .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+ dialog.pv .dh h2{margin:0;font-size:1.1rem}
+ dialog.pv .dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;padding:18px}
+ dialog.pv .dg figure{margin:0}
+ dialog.pv .dg img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+ dialog.pv .dg figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+ .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+ .steps .card h3{margin-top:0}
+ .steps ol{margin:8px 0 0;padding-left:20px}
+ .ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+ .ideas .card{padding:14px 16px}
+ .ideas h3{margin:0 0 4px;font-size:1rem}
+</style>
+</head>
+<body data-root="" class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+ <div class="wrap">
+  <div class="hdr-top">
+   <a class="brandmark" href="index.html" aria-label="OUHSD Brand Center home">
+    <img class="bmc" src="assets/district/logos/svg/logo-horizontal-color.svg" alt="" width="160" height="34">
+    <img class="bmw" src="assets/district/logos/svg/logo-horizontal-white.svg" alt="" width="160" height="34">
+    <span>Brand<br>Center</span></a>
+   <button class="searchbtn" type="button" data-search="" aria-label="Search the Brand Center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search logos, templates, colors...</span><kbd>/</kbd></button>
+   <a class="btn sm support" href="support.html#request">Request support</a>
+   <button class="iconbtn" type="button" id="themeBtn" aria-label="Switch light or dark mode"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+   <button class="iconbtn menubtn" type="button" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="brand.html">Brand</a><a href="visual-identity.html">Logos</a><a href="colors.html">Colors</a><a href="typography.html">Typography</a><a href="photography.html">Photography</a><a href="video.html">Video</a><a href="digital-social.html">Digital & Social</a><a href="writing.html">Writing</a><a href="accessibility.html">Accessibility</a><a href="templates.html" aria-current="page">Templates</a><a href="schools/index.html">Schools</a></nav>
+ </div>
+</header>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+ <div class="drawer-head"><b>Brand Center</b><button class="iconbtn" type="button" id="drawerClose" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <a href="index.html">Home<small>Quick actions</small></a><a href="brand.html">Brand<small>Mission, voice, naming</small></a><a href="visual-identity.html">Logos<small>Visual identity and downloads</small></a><a href="colors.html">Colors<small>HEX, RGB, CMYK, Pantone</small></a><a href="typography.html">Typography<small>Fonts and hierarchy</small></a><a href="photography.html">Photography<small>Style and permissions</small></a><a href="video.html">Video<small>Graphics, captions, livestream</small></a><a href="digital-social.html">Digital & Social<small>Web, social, sizes</small></a><a href="writing.html">Writing<small>Names, style, Spanish</small></a><a href="accessibility.html">Accessibility<small>Contrast, alt text, PDFs</small></a><a href="templates.html">Templates<small>Canva and downloads</small></a><a href="schools/index.html">Schools<small>School brand centers</small></a><a href="support.html">Support<small>Requests and contact</small></a>
+</div>
+<main id="main" tabindex="-1">
+<header class="pagehead"><div class="wrap">
+ <div class="crumbs"><a href="index.html">Brand Center</a> / <a href="templates.html">Templates</a> / Presentations</div>
+ <h1>Presentation templates</h1>
+ <p class="lead">Start from a template and the logo, fonts, and colors are already right. Pick what you are presenting, preview the slides, then download.</p>
+ <div class="meta"><span id="count">8 templates</span><span>PowerPoint and Google Slides</span><span>Updated November 3, 2026</span></div>
+</div></header>
+<div class="wrap" style="padding:24px clamp(16px,3vw,32px) 56px">
+
+ <div class="callout" style="margin-bottom:20px"><b>Not sure which to pick?</b> Showing numbers? Choose <b>Show data</b>. Sharing what your team did, with photos? Choose <b>Showcase our work</b>. Asking for approval or funding? Choose <b>Propose an idea</b>. Anything else, start with <b>General</b>.</div>
+
+ <div class="filters" role="group" aria-label="Filter presentation templates">
+  <b>Show:</b>
+  <button class="chip" type="button" data-u="all" aria-pressed="true">All</button>
+  <button class="chip" type="button" data-u="data" aria-pressed="false">Show data</button>
+  <button class="chip" type="button" data-u="showcase" aria-pressed="false">Showcase our work</button>
+  <button class="chip" type="button" data-u="propose" aria-pressed="false">Propose an idea</button>
+  <button class="chip" type="button" data-u="general" aria-pressed="false">General</button>
+ </div>
+ <div class="pgrid" id="decks" aria-live="polite"></div>
+
+ <section style="margin-top:44px">
+  <h2>Before you start</h2>
+  <div class="steps">
+   <div class="card"><h3>Install the fonts</h3>
+    <p class="small muted">Headlines use Montserrat and body text uses Open Sans. Both are free. Google Slides already has them. PowerPoint on Windows needs them installed, so ask district tech if you cannot install fonts yourself.</p>
+    <p class="small"><a href="typography.html">Brand fonts and downloads</a></p></div>
+   <div class="card"><h3>Use PowerPoint</h3>
+    <ol class="small"><li>Download the template.</li><li>Open it and choose <b>Home, New Slide</b> to pick a layout.</li><li>Replace the sample text, photos, and numbers.</li><li>Delete the "Using This Template" slide.</li></ol></div>
+   <div class="card"><h3>Use Google Slides</h3>
+    <ol class="small"><li>Click <b>Google Slides</b> on a template and choose <b>Make a copy</b>.</li><li>Until a link shows on a card: upload the PowerPoint file to Drive, open it with Google Slides, then choose <b>File, Save as Google Slides</b>.</li><li>Pick layouts from the <b>Layout</b> menu.</li></ol></div>
+   <div class="card"><h3>Use Google Sheets data</h3>
+    <ol class="small"><li>Open the <a href="../templates/presentations/data/OUHSD-Data-Workbook.xlsx">Data Workbook</a> in Google Sheets.</li><li>Replace the sample numbers. The charts update.</li><li>In Slides, choose <b>Insert, Chart, From Sheets</b>.</li><li>Click <b>Update</b> after your numbers change.</li></ol></div>
+  </div>
+  <div class="callout" style="margin-top:16px"><b>Brand rules built in.</b> Logos are placed for you. Do not stretch, recolor, or redraw them, and keep text at 18 pt or larger. The tagline is left off on purpose so your deck never looks out of date. See the <a href="visual-identity.html">logo guidelines</a>.</div>
+ </section>
+
+ <section style="margin-top:44px">
+  <h2>Coming next</h2>
+  <p class="muted" style="margin-top:0">Ideas for more templates. Want one sooner? <a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20presentation%20template%20request">Request a template</a>.</p>
+  <div class="ideas">
+   <div class="card"><h3>Board or cabinet update <span class="tag soon">Soon</span></h3><p class="small muted">Agenda, status at a glance, decisions needed.</p></div>
+   <div class="card"><h3>Training and workshops <span class="tag soon">Soon</span></h3><p class="small muted">Agenda, activities, takeaways, resources.</p></div>
+   <div class="card"><h3>Project status <span class="tag soon">Soon</span></h3><p class="small muted">Milestones, risks, and next steps.</p></div>
+   <div class="card"><h3>Family and community night <span class="tag soon">Soon</span></h3><p class="small muted">Welcoming, with English and Spanish versions.</p></div>
+   <div class="card"><h3>Recognition and spotlights <span class="tag soon">Soon</span></h3><p class="small muted">Students, staff, and teams of the month.</p></div>
+   <div class="card"><h3>Meeting agenda and notes <span class="tag soon">Soon</span></h3><p class="small muted">A simple, repeatable committee deck.</p></div>
+  </div>
+ </section>
+</div>
+
+<dialog class="pv" id="dlg" aria-labelledby="dlgT">
+ <div class="dh"><h2 id="dlgT">Slides</h2><div class="actions"><a class="btn sm" id="dlgDl" href="#">Download PowerPoint</a><button class="btn ghost sm" type="button" id="dlgClose">Close</button></div></div>
+ <div class="dg" id="dlgGrid"></div>
+</dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const BASE='../templates/presentations/';
+const USE={data:'Show data',showcase:'Showcase our work',propose:'Propose an idea',general:'General'};
+// To switch on a Google Slides button, paste the deck's link in gs, ending in /copy
+// (open the deck, then replace /edit at the end of the address with /copy).
+const D=[
+ {id:'data-clean',use:'data',name:'Data story: Clean White',best:'Charts, tables, and dashboards',blurb:'Crisp white cards and slim charts on a soft gradient. Bar, stacked bar, and ranked bar charts, plus clean, scorecard, and heat-map tables.',file:'data/OUHSD-Data-Clean-White.pptx',n:13,gs:''},
+ {id:'data-soft',use:'data',name:'Data story: Soft Tint',best:'Charts, tables, and dashboards',blurb:'The same data slides in soft blue and rose cards with rounder corners. Warm and friendly.',file:'data/OUHSD-Data-Soft-Tint.pptx',n:13,gs:''},
+ {id:'data-frosted',use:'data',name:'Data story: Frosted',best:'Charts, tables, and dashboards',blurb:'Frosted glass cards on a soft gradient with grain. Bolder charts.',file:'data/OUHSD-Data-Frosted.pptx',n:13,gs:''},
+ {id:'showcase',use:'showcase',name:'Department showcase',best:'Sharing what a team did, with photos and a few numbers',blurb:'Photo-first bento slides: year in review, project spotlight, photo gallery, impact numbers, and a quote.',file:'showcase/OUHSD-Showcase-Highlights.pptx',n:8,gs:''},
+ {id:'proposal',use:'propose',name:'Proposal for something new',best:'Asking for approval, support, or funding',blurb:'Need, proposal, how it works, timeline, investment, impact, risks, and the ask.',file:'proposal/OUHSD-Proposal-New-Idea.pptx',n:10,gs:''},
+ {id:'general-sunrise',use:'general',name:'General: Sunrise',best:'Staff meetings and announcements',blurb:'Friendly royal blue with a rising-sun motif. Title, section, content, columns, big numbers, and quote.',file:'general/OUHSD-General-Sunrise.pptx',n:9,gs:''},
+ {id:'general-navy',use:'general',name:'General: Navy Bold',best:'Board, fiscal, and formal reports',blurb:'Deep navy with a clean left rail. Includes a sample table and chart.',file:'general/OUHSD-General-Navy-Bold.pptx',n:11,gs:''},
+ {id:'general-blocks',use:'general',name:'General: Bright Blocks',best:'Trainings and events',blurb:'Rounded cards and big photo frames in a lively blue.',file:'general/OUHSD-General-Bright-Blocks.pptx',n:9,gs:''}
+];
+const pad=n=>String(n).padStart(2,'0');
+const th=(id,i)=>BASE+'thumbs/'+id+'/'+pad(i)+'.jpg';
+let u=new URLSearchParams(location.search).get('use')||'all';
+if(!['all','data','showcase','propose','general'].includes(u))u='all';
+function draw(){
+ const list=D.filter(d=>u==='all'||d.use===u);
+ document.getElementById('count').textContent=list.length+' template'+(list.length===1?'':'s');
+ document.getElementById('decks').innerHTML=list.map(d=>`
+ <article class="pcard" id="${d.id}">
+  <button class="cover" type="button" data-open="${d.id}" aria-label="Preview all ${d.n} slides of ${d.name}"><img src="${th(d.id,1)}" alt="Cover slide of ${d.name}" loading="lazy" width="640" height="360"><span class="tag">${USE[d.use]}</span></button>
+  <div class="strip">${[2,3,4].map(i=>`<button type="button" data-open="${d.id}" data-i="${i}" aria-label="Preview slide ${i} of ${d.name}"><img src="${th(d.id,i)}" alt="" loading="lazy" width="640" height="360"></button>`).join('')}</div>
+  <div class="bd"><h3>${d.name}</h3><p class="best"><b>Best for:</b> ${d.best}</p><p>${d.blurb}</p><span class="small muted">${d.n} slides · PowerPoint and Google Slides</span>
+  <div class="actions"><a class="btn sm" href="${BASE+d.file}" download>Download PowerPoint</a>${d.gs?`<a class="btn ghost sm" href="${d.gs}" target="_blank" rel="noopener">Google Slides</a>`:`<a class="btn sm" role="link" aria-disabled="true" title="Google Slides link coming soon">Google Slides soon</a>`}<button class="btn ghost sm" type="button" data-open="${d.id}">Preview slides</button>
+  ${d.use==='data'?`<a class="btn ghost sm" href="${BASE}data/OUHSD-Data-Workbook.xlsx" download>Data workbook</a>`:''}</div></div>
+ </article>`).join('');
+}
+const dlg=document.getElementById('dlg');
+function open(id,focus){
+ const d=D.find(x=>x.id===id);
+ document.getElementById('dlgT').textContent=d.name+' · '+d.n+' slides';
+ document.getElementById('dlgDl').href=BASE+d.file;
+ document.getElementById('dlgGrid').innerHTML=Array.from({length:d.n},(_,k)=>`<figure id="s${k+1}"><img src="${th(id,k+1)}" alt="Slide ${k+1} of ${d.n}, ${d.name}" loading="lazy" width="640" height="360"><figcaption>Slide ${k+1}</figcaption></figure>`).join('');
+ dlg.showModal();
+ if(focus){const el=document.getElementById('s'+focus);if(el)el.scrollIntoView({block:'center'})}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open,b.dataset.i);});
+document.getElementById('dlgClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.querySelectorAll('[data-u]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.u===u);b.addEventListener('click',()=>{u=b.dataset.u;document.querySelectorAll('[data-u]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()})});
+draw();
+if(location.hash){const el=document.querySelector(location.hash);if(el){el.scrollIntoView();el.style.outline='3px solid var(--red)';el.style.outlineOffset='3px'}}
+});
+</script>
+</main>
+<footer class="ftr">
+ <div class="wrap cols">
+  <div>
+   <h4>OUHSD Brand Center</h4>
+   <p class="small muted">Everything you need to represent our district and schools consistently, accurately and accessibly.</p>
+   <p class="small"><b>Brand owner:</b> OUHSD Communications<br><b>Contact:</b> Teo Lopez, Web and Multimedia Coordinator<br><button class="copy" data-copy="teo.lopez@oxnardunion.org">teo.lopez@oxnardunion.org</button></p>
+   <p class="small muted">Last updated November 3, 2026</p>
+  </div>
+  <div>
+   <h4>Get help</h4>
+   <ul class="small">
+    <li><a href="support.html#request">Request brand support</a></li>
+    <li><a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20design%20review%20request">Ask for a design review</a></li>
+    <li><a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20request%20an%20update">Request an update</a></li>
+    <li><a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20outdated%20asset%20report">Report an outdated asset</a></li>
+    <li><a href="../index.html">Communications Hub</a></li>
+   </ul>
+  </div>
+  <div>
+   <h4>Legend</h4>
+   <ul class="small legend" style="display:grid;gap:8px">
+    <li><span class="tag req">Required</span> Must be followed</li>
+    <li><span class="tag rec">Recommended</span> Preferred practice</li>
+    <li><span class="tag ava">Available</span> Optional resource</li>
+    <li><span class="tag draft">Draft</span> Pending review</li>
+   </ul>
+  </div>
+ </div>
+</footer>
+<script src="assets/schools.js"></script>
+<script src="assets/bc.js"></script>
+</body>
+</html>
