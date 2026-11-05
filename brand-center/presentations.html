@@ -11,29 +11,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="assets/bc.css">
 <style>
- .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
- .pcard{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
- .pcard .cover{position:relative;display:block;padding:0;border:0;background:var(--panel-2);cursor:pointer;width:100%}
- .pcard .cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
- .pcard .cover .tag{position:absolute;top:10px;left:10px;background:var(--panel);color:var(--fg);box-shadow:var(--shadow)}
- .pcard .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 8px 0}
- .pcard .strip button{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel-2);cursor:pointer;line-height:0}
- .pcard .strip img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
- .pcard .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
- .pcard h3{margin:0;font-size:1.05rem}
- .pcard p{margin:0;font-size:14px;color:var(--muted)}
- .pcard .best{font-size:14px}
- .pcard .actions{margin-top:auto;padding-top:6px}
+ .assets.decks{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+ .tpl .mock.cover{padding:0;aspect-ratio:16/9;display:block}
+ .tpl .mock.cover>button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+ .tpl .mock.cover img{display:block;width:100%;height:100%;object-fit:cover}
+ .tpl .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 8px 0}
+ .tpl .strip button{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel-2);cursor:pointer;line-height:0}
+ .tpl .strip img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+ .tpl .use{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
  dialog.pv{width:min(1120px,94vw);max-height:90vh;padding:0;border:1px solid var(--line-2);border-radius:18px;background:var(--panel);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.35)}
  dialog.pv::backdrop{background:rgba(8,14,30,.6)}
- dialog.pv .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+ dialog.pv .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
  dialog.pv .dh h2{margin:0;font-size:1.1rem}
  dialog.pv .dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;padding:18px}
  dialog.pv .dg figure{margin:0}
  dialog.pv .dg img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
  dialog.pv .dg figcaption{font-size:13px;color:var(--muted);margin-top:4px}
  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
- .steps .card h3{margin-top:0}
  .steps ol{margin:8px 0 0;padding-left:20px}
  .ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
  .ideas .card{padding:14px 16px}
@@ -66,50 +60,66 @@
  <div class="crumbs"><a href="index.html">Brand Center</a> / <a href="templates.html">Templates</a> / Presentations</div>
  <h1>Presentation templates</h1>
  <p class="lead">Start from a template and the logo, fonts, and colors are already right. Pick what you are presenting, preview the slides, then download.</p>
- <div class="meta"><span id="count">8 templates</span><span>PowerPoint and Google Slides</span><span>Updated November 3, 2026</span></div>
+ <div class="meta"><span id="count">8 templates</span><span>PowerPoint and Google Slides</span><span>Updated November 4, 2026</span></div>
 </div></header>
-<div class="wrap" style="padding:24px clamp(16px,3vw,32px) 56px">
+<div class="wrap layout">
+ <nav class="toc" aria-label="On this page"><b>On this page</b>
+  <a href="#templates">Choose a template</a><a href="#start">Before you start</a><a href="#sheets">Use Google Sheets data</a><a href="#rules">Brand rules built in</a><a href="#next">Coming next</a>
+ </nav>
+ <div>
+  <section class="blk" id="templates">
+   <div class="blk-h"><h2>Choose a template</h2><span class="tag ava">Available</span></div>
+   <p class="intro">Pick what you are presenting, preview every slide, then download. Showing numbers? Choose <b>Show data</b>. Sharing what your team did? Choose <b>Showcase our work</b>. Asking for approval or funding? Choose <b>Propose an idea</b>. Anything else, start with <b>General</b>.</p>
+   <div class="filters" role="group" aria-label="Filter presentation templates">
+    <b>Show:</b>
+    <button class="chip" type="button" data-u="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-u="data" aria-pressed="false">Show data</button>
+    <button class="chip" type="button" data-u="showcase" aria-pressed="false">Showcase our work</button>
+    <button class="chip" type="button" data-u="propose" aria-pressed="false">Propose an idea</button>
+    <button class="chip" type="button" data-u="general" aria-pressed="false">General</button>
+   </div>
+   <div class="assets decks" id="decks" aria-live="polite"></div>
+  </section>
 
- <div class="callout" style="margin-bottom:20px"><b>Not sure which to pick?</b> Showing numbers? Choose <b>Show data</b>. Sharing what your team did, with photos? Choose <b>Showcase our work</b>. Asking for approval or funding? Choose <b>Propose an idea</b>. Anything else, start with <b>General</b>.</div>
+  <section class="blk" id="start">
+   <div class="blk-h"><h2>Before you start</h2><span class="tag req">Required</span></div>
+   <p class="intro">Three quick things keep every deck on brand.</p>
+   <div class="steps">
+    <div class="card flat"><h3>Install the fonts</h3>
+     <p class="small muted">Headlines use Montserrat and body text uses Open Sans. Both are free. Google Slides already has them. PowerPoint on Windows needs them installed, so ask district tech if you cannot install fonts yourself.</p>
+     <p class="small"><a href="typography.html">Brand fonts and downloads</a></p></div>
+    <div class="card flat"><h3>Use PowerPoint</h3>
+     <ol class="small"><li>Download the template.</li><li>Open it and choose <b>Home, New Slide</b> to pick a layout.</li><li>Replace the sample text, photos, and numbers.</li><li>Delete the "Using This Template" slide.</li></ol></div>
+    <div class="card flat"><h3>Use Google Slides</h3>
+     <ol class="small"><li>Click <b>Google Slides</b> on a template and choose <b>Make a copy</b>.</li><li>Until a link shows on a card: upload the PowerPoint file to Drive, open it with Google Slides, then choose <b>File, Save as Google Slides</b>.</li><li>Pick layouts from the <b>Layout</b> menu.</li></ol></div>
+   </div>
+  </section>
 
- <div class="filters" role="group" aria-label="Filter presentation templates">
-  <b>Show:</b>
-  <button class="chip" type="button" data-u="all" aria-pressed="true">All</button>
-  <button class="chip" type="button" data-u="data" aria-pressed="false">Show data</button>
-  <button class="chip" type="button" data-u="showcase" aria-pressed="false">Showcase our work</button>
-  <button class="chip" type="button" data-u="propose" aria-pressed="false">Propose an idea</button>
-  <button class="chip" type="button" data-u="general" aria-pressed="false">General</button>
+  <section class="blk" id="sheets">
+   <div class="blk-h"><h2>Use Google Sheets data</h2><span class="tag ava">Available</span></div>
+   <p class="intro">Keep your numbers in one place and let the charts follow.</p>
+   <div class="card flat"><ol class="small" style="margin:0;padding-left:20px"><li>Open the <a href="../templates/presentations/data/OUHSD-Data-Workbook.xlsx">Data Workbook</a> in Google Sheets.</li><li>Replace the sample numbers. The charts update.</li><li>In Slides, choose <b>Insert, Chart, From Sheets</b>.</li><li>Click <b>Update</b> after your numbers change.</li></ol>
+   <div class="actions"><a class="btn sm" href="../templates/presentations/data/OUHSD-Data-Workbook.xlsx" download>Download the Data Workbook</a></div></div>
+  </section>
+
+  <section class="blk" id="rules">
+   <div class="blk-h"><h2>Brand rules built in</h2><span class="tag req">Required</span></div>
+   <div class="callout"><b>Logos are placed for you.</b> Do not stretch, recolor, or redraw them, and keep text at 18 pt or larger. The tagline is left off on purpose so your deck never looks out of date. See the <a href="visual-identity.html">logo guidelines</a>.</div>
+  </section>
+
+  <section class="blk" id="next">
+   <div class="blk-h"><h2>Coming next</h2><span class="tag draft">Draft</span></div>
+   <p class="intro">Ideas for more templates. Want one sooner? <a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20presentation%20template%20request">Request a template</a>.</p>
+   <div class="ideas">
+    <div class="card flat"><h3>Board or cabinet update <span class="tag soon">Soon</span></h3><p class="small muted">Agenda, status at a glance, decisions needed.</p></div>
+    <div class="card flat"><h3>Training and workshops <span class="tag soon">Soon</span></h3><p class="small muted">Agenda, activities, takeaways, resources.</p></div>
+    <div class="card flat"><h3>Project status <span class="tag soon">Soon</span></h3><p class="small muted">Milestones, risks, and next steps.</p></div>
+    <div class="card flat"><h3>Family and community night <span class="tag soon">Soon</span></h3><p class="small muted">Welcoming, with English and Spanish versions.</p></div>
+    <div class="card flat"><h3>Recognition and spotlights <span class="tag soon">Soon</span></h3><p class="small muted">Students, staff, and teams of the month.</p></div>
+    <div class="card flat"><h3>Meeting agenda and notes <span class="tag soon">Soon</span></h3><p class="small muted">A simple, repeatable committee deck.</p></div>
+   </div>
+  </section>
  </div>
- <div class="pgrid" id="decks" aria-live="polite"></div>
-
- <section style="margin-top:44px">
-  <h2>Before you start</h2>
-  <div class="steps">
-   <div class="card"><h3>Install the fonts</h3>
-    <p class="small muted">Headlines use Montserrat and body text uses Open Sans. Both are free. Google Slides already has them. PowerPoint on Windows needs them installed, so ask district tech if you cannot install fonts yourself.</p>
-    <p class="small"><a href="typography.html">Brand fonts and downloads</a></p></div>
-   <div class="card"><h3>Use PowerPoint</h3>
-    <ol class="small"><li>Download the template.</li><li>Open it and choose <b>Home, New Slide</b> to pick a layout.</li><li>Replace the sample text, photos, and numbers.</li><li>Delete the "Using This Template" slide.</li></ol></div>
-   <div class="card"><h3>Use Google Slides</h3>
-    <ol class="small"><li>Click <b>Google Slides</b> on a template and choose <b>Make a copy</b>.</li><li>Until a link shows on a card: upload the PowerPoint file to Drive, open it with Google Slides, then choose <b>File, Save as Google Slides</b>.</li><li>Pick layouts from the <b>Layout</b> menu.</li></ol></div>
-   <div class="card"><h3>Use Google Sheets data</h3>
-    <ol class="small"><li>Open the <a href="../templates/presentations/data/OUHSD-Data-Workbook.xlsx">Data Workbook</a> in Google Sheets.</li><li>Replace the sample numbers. The charts update.</li><li>In Slides, choose <b>Insert, Chart, From Sheets</b>.</li><li>Click <b>Update</b> after your numbers change.</li></ol></div>
-  </div>
-  <div class="callout" style="margin-top:16px"><b>Brand rules built in.</b> Logos are placed for you. Do not stretch, recolor, or redraw them, and keep text at 18 pt or larger. The tagline is left off on purpose so your deck never looks out of date. See the <a href="visual-identity.html">logo guidelines</a>.</div>
- </section>
-
- <section style="margin-top:44px">
-  <h2>Coming next</h2>
-  <p class="muted" style="margin-top:0">Ideas for more templates. Want one sooner? <a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20presentation%20template%20request">Request a template</a>.</p>
-  <div class="ideas">
-   <div class="card"><h3>Board or cabinet update <span class="tag soon">Soon</span></h3><p class="small muted">Agenda, status at a glance, decisions needed.</p></div>
-   <div class="card"><h3>Training and workshops <span class="tag soon">Soon</span></h3><p class="small muted">Agenda, activities, takeaways, resources.</p></div>
-   <div class="card"><h3>Project status <span class="tag soon">Soon</span></h3><p class="small muted">Milestones, risks, and next steps.</p></div>
-   <div class="card"><h3>Family and community night <span class="tag soon">Soon</span></h3><p class="small muted">Welcoming, with English and Spanish versions.</p></div>
-   <div class="card"><h3>Recognition and spotlights <span class="tag soon">Soon</span></h3><p class="small muted">Students, staff, and teams of the month.</p></div>
-   <div class="card"><h3>Meeting agenda and notes <span class="tag soon">Soon</span></h3><p class="small muted">A simple, repeatable committee deck.</p></div>
-  </div>
- </section>
 </div>
 
 <dialog class="pv" id="dlg" aria-labelledby="dlgT">
@@ -141,12 +151,11 @@ function draw(){
  const list=D.filter(d=>u==='all'||d.use===u);
  document.getElementById('count').textContent=list.length+' template'+(list.length===1?'':'s');
  document.getElementById('decks').innerHTML=list.map(d=>`
- <article class="pcard" id="${d.id}">
-  <button class="cover" type="button" data-open="${d.id}" aria-label="Preview all ${d.n} slides of ${d.name}"><img src="${th(d.id,1)}" alt="Cover slide of ${d.name}" loading="lazy" width="640" height="360"><span class="tag">${USE[d.use]}</span></button>
+ <article class="tpl" id="${d.id}">
+  <div class="mock cover"><span class="tag ava">Ready to use</span><button type="button" data-open="${d.id}" aria-label="Preview all ${d.n} slides of ${d.name}"><img src="${th(d.id,1)}" alt="Cover slide of ${d.name}" loading="lazy" width="640" height="360"></button></div>
   <div class="strip">${[2,3,4].map(i=>`<button type="button" data-open="${d.id}" data-i="${i}" aria-label="Preview slide ${i} of ${d.name}"><img src="${th(d.id,i)}" alt="" loading="lazy" width="640" height="360"></button>`).join('')}</div>
-  <div class="bd"><h3>${d.name}</h3><p class="best"><b>Best for:</b> ${d.best}</p><p>${d.blurb}</p><span class="small muted">${d.n} slides · PowerPoint and Google Slides</span>
-  <div class="actions"><a class="btn sm" href="${BASE+d.file}" download>Download PowerPoint</a>${d.gs?`<a class="btn ghost sm" href="${d.gs}" target="_blank" rel="noopener">Google Slides</a>`:`<a class="btn sm" role="link" aria-disabled="true" title="Google Slides link coming soon">Google Slides soon</a>`}<button class="btn ghost sm" type="button" data-open="${d.id}">Preview slides</button>
-  ${d.use==='data'?`<a class="btn ghost sm" href="${BASE}data/OUHSD-Data-Workbook.xlsx" download>Data workbook</a>`:''}</div></div>
+  <div class="bd"><span class="use">${USE[d.use]}</span><h3>${d.name}</h3><p><b>Best for:</b> ${d.best}</p><p>${d.blurb}</p><span class="small muted">${d.n} slides · PowerPoint and Google Slides</span>
+  <div class="actions"><a class="btn sm" href="${BASE+d.file}" download>Download PowerPoint</a>${d.gs?`<a class="btn ghost sm" href="${d.gs}" target="_blank" rel="noopener">Google Slides</a>`:`<a class="btn sm" role="link" aria-disabled="true" title="Google Slides link coming soon">Google Slides soon</a>`}<button class="btn ghost sm" type="button" data-open="${d.id}">Preview slides</button>${d.use==='data'?`<a class="btn ghost sm" href="${BASE}data/OUHSD-Data-Workbook.xlsx" download>Data workbook</a>`:''}</div></div>
  </article>`).join('');
 }
 const dlg=document.getElementById('dlg');
@@ -173,7 +182,7 @@ if(location.hash){const el=document.querySelector(location.hash);if(el){el.scrol
    <h4>OUHSD Brand Center</h4>
    <p class="small muted">Everything you need to represent our district and schools consistently, accurately and accessibly.</p>
    <p class="small"><b>Brand owner:</b> OUHSD Communications<br><b>Contact:</b> Teo Lopez, Web and Multimedia Coordinator<br><button class="copy" data-copy="teo.lopez@oxnardunion.org">teo.lopez@oxnardunion.org</button></p>
-   <p class="small muted">Last updated November 3, 2026</p>
+   <p class="small muted">Last updated November 4, 2026</p>
   </div>
   <div>
    <h4>Get help</h4>
