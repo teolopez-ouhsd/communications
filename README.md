@@ -2,7 +2,8 @@
 
 Self-contained tools and reference pages for keeping Oxnard Union High School District materials consistent:
 
-- **`brand-guidelines.html`** — logo variations and usage, clear space, "how not to alter the logo," color palette (with copy-to-clipboard hex/RGB/CMYK), typography, accessibility/contrast guidance, the tagline, AI-prompting guidance, and a built-in "Ask a branding question" helper.
+- **`brand-guidelines.html`** — the brand guides landing page: mascot thumbnails for the district and each school, each linking to that guide.
+- **`district-brand-guide.html`** — the district guide: logo variations and usage, clear space, "how not to alter the logo," color palette (with copy-to-clipboard hex/RGB/CMYK), typography, accessibility/contrast guidance, the tagline, AI-prompting guidance, and a built-in "Ask a branding question" helper.
 - **`email-signature-generator.html`** — staff enter their name, title, department (dropdown, division-aware), phone, and email, optionally upload a photo, and copy a ready-to-paste Gmail signature. Photos are embedded as data URIs (the same mechanism Google Docs uses), so they won't break like a typical copy-pasted image link would.
 - **`ui-components.html`** — the shared UI/style-guide reference: color roles, type scale, headings, lists, tables, quotes, buttons, text fields, cards, chips, tabs, and accordions, all built from the same design tokens as the rest of the toolkit. Meant for anyone (or any AI tool) building a new OUHSD page, so it starts from these components instead of one-off styling.
 - **`website-survey.html`** — a landing page for the district website redesign survey, with an English/Spanish language toggle and separate calls to action for students, parents/guardians, and staff, each linking out to its own Google Form (in the matching language).
