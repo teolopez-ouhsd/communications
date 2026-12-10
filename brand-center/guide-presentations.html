@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Build a presentation without a template · Oxnard Union Brand Center</title>
+<meta name="description" content="How to build an on-brand, accessible presentation from scratch: slide setup, logo, footer, type, color, tables, charts, links, and a checklist.">
+<meta name="theme-color" content="#0033A1">
+<link rel="icon" href="assets/district/logos/png/logo-stacked-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/bc.css">
+<style>
+ .stage{background:#fff;border:1px solid var(--line-2);border-radius:var(--r-s);padding:10px;color:#141B2D}
+ .stage svg,.stage img{display:block;width:100%;height:auto}
+ .figure-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start;margin:8px 0 8px}
+ @media (max-width:900px){.figure-row{grid-template-columns:1fr}}
+ .legend-n{list-style:none;padding:0;margin:0;counter-reset:n}
+ .legend-n li{counter-increment:n;display:flex;gap:12px;align-items:flex-start;margin:0 0 12px}
+ .legend-n li::before{content:counter(n);flex:none;width:26px;height:26px;background:#B50027;color:#fff;font:700 14px/26px var(--head);text-align:center}
+ .legend-n b{display:block}
+ .spec td:first-child,.spec th:first-child{font-weight:700;white-space:nowrap}
+ .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+ .why .card h3{font-size:1rem;margin:0 0 6px}
+ .why .card p{margin:0;font-size:14px;color:var(--muted)}
+ .pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+ @media (max-width:800px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .pages figure{margin:0}
+ .pages img{width:100%;height:auto;border:1px solid var(--line-2);background:#fff}
+ .pages figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+ .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ @media (max-width:800px){.ba{grid-template-columns:1fr}}
+ .ba .stage{padding:8px}
+ .mini{width:100%;border-collapse:collapse;font:400 11px/1.3 "Open Sans",Arial,sans-serif;color:#141B2D;background:#fff}
+ .swatchrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+ .swatchrow span{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);padding:4px 10px 4px 4px;border:1px solid var(--line);background:var(--panel)}
+ .swatchrow i{width:22px;height:22px;display:block;border:1px solid rgba(0,0,0,.15)}
+ .kbd{font:700 12px var(--mono);padding:2px 6px;border:1px solid var(--line-2);border-radius:5px;background:var(--panel-2)}
+ .steps-n{counter-reset:s;list-style:none;padding:0;margin:0 0 1em}
+ .steps-n li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px}
+ .steps-n li::before{content:counter(s);flex:none;width:26px;height:26px;background:var(--blue);color:#fff;font:700 14px/26px var(--head);text-align:center}
+ .printbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+ @media print{
+  body.printing .pagehead,body.printing .layout>nav,body.printing .layout>div>section:not(#checklist){display:none!important}
+  body.printing{background:#fff;color:#000}
+  body.printing #checklist .printbar{display:none}
+  body.printing .check li{break-inside:avoid;padding:2px 0;font-size:11pt;line-height:1.3}
+  body.printing #checklist{margin:0;padding:0}
+  body.printing #checklist .blk-h h2{font-size:18pt}
+  @page{margin:.5in}
+  body.printing .check input{appearance:auto}
+  #checklist{break-before:avoid}
+ }
+</style>
+</head>
+<body data-root="" class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+ <div class="wrap">
+  <div class="hdr-top">
+   <a class="brandmark" href="index.html" aria-label="OUHSD Brand Center home">
+    <img class="bmc" src="assets/district/logos/svg/logo-horizontal-color.svg" alt="" width="160" height="34">
+    <img class="bmw" src="assets/district/logos/svg/logo-horizontal-white.svg" alt="" width="160" height="34">
+    <span>Brand<br>Center</span></a>
+   <button class="searchbtn" type="button" data-search="" aria-label="Search the Brand Center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search logos, templates, colors...</span><kbd>/</kbd></button>
+   <a class="btn sm support" href="support.html#request">Request support</a>
+   <button class="iconbtn" type="button" id="themeBtn" aria-label="Switch light or dark mode"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+   <button class="iconbtn menubtn" type="button" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="brand.html">Brand</a><a href="visual-identity.html">Logos</a><a href="colors.html">Colors</a><a href="typography.html">Typography</a><a href="photography.html">Photography</a><a href="video.html">Video</a><a href="digital-social.html">Digital & Social</a><a href="writing.html">Writing</a><a href="accessibility.html">Accessibility</a><a href="templates.html" aria-current="page">Templates</a><a href="schools/index.html">Schools</a></nav>
+ </div>
+</header>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+ <div class="drawer-head"><b>Brand Center</b><button class="iconbtn" type="button" id="drawerClose" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <a href="index.html">Home<small>Quick actions</small></a><a href="brand.html">Brand<small>Mission, voice, naming</small></a><a href="visual-identity.html">Logos<small>Visual identity and downloads</small></a><a href="colors.html">Colors<small>HEX, RGB, CMYK, Pantone</small></a><a href="typography.html">Typography<small>Fonts and hierarchy</small></a><a href="photography.html">Photography<small>Style and permissions</small></a><a href="video.html">Video<small>Graphics, captions, livestream</small></a><a href="digital-social.html">Digital & Social<small>Web, social, sizes</small></a><a href="writing.html">Writing<small>Names, style, Spanish</small></a><a href="accessibility.html">Accessibility<small>Contrast, alt text, PDFs</small></a><a href="templates.html">Templates<small>Canva and downloads</small></a><a href="schools/index.html">Schools<small>School brand centers</small></a><a href="support.html">Support<small>Requests and contact</small></a>
+</div>
+<main id="main" tabindex="-1">
+<header class="pagehead"><div class="wrap">
+ <div class="crumbs"><a href="index.html">Brand Center</a> / <a href="templates.html">Templates</a> / Build a presentation</div>
+ <h1>Build a presentation without a template</h1>
+ <p class="lead">Not using a template? Follow these rules and your slides will look like Oxnard Union and be easy for everyone to read.</p>
+ <div class="meta"><span>12 sections</span><span>One-page checklist</span><span>Updated December 10, 2026</span></div>
+</div></header>
+<div class="wrap layout">
+ <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#glance">Rules at a glance</a><a href="#setup">Slide setup</a><a href="#logo">Logo</a><a href="#footer">Footer</a><a href="#type">Headings and type</a><a href="#color">Color and contrast</a><a href="#lists">Lists</a><a href="#tables">Tables</a><a href="#charts">Charts</a><a href="#images">Photos</a><a href="#links">Links and buttons</a><a href="#access">Accessibility check</a><a href="#checklist">Checklist</a></nav>
+ <div>
+<div class="callout" style="margin:8px 0 24px"><b>Use a template when you can.</b> The <a href="presentations.html">presentation templates</a> already follow every rule on this page, so there is less to remember. Use this guide when you need to build a deck from scratch, or when you are checking a deck someone else made.</div>
+  <section class="blk" id="glance">
+   <div class="blk-h"><h2>The rules at a glance</h2><span class="tag req">Required</span></div>
+   <p class="intro">If you remember nothing else, remember this table. The sections below explain each rule.</p>
+<div class="tblwrap"><table class="tbl stack spec"><thead><tr><th scope="col">What</th><th scope="col">Rule</th><th scope="col">Why</th></tr></thead><tbody><tr><td data-l="What">Slide size</td><td data-l="Rule">16:9, which is 13.33 by 7.5 inches</td><td data-l="Why">Fits every projector and screen without black bars.</td></tr><tr><td data-l="What">Margins</td><td data-l="Rule">0.8 in left and right, 0.5 in top and bottom</td><td data-l="Why">Keeps text off the edge, where projectors crop it.</td></tr><tr><td data-l="What">Headline</td><td data-l="Rule">Montserrat Bold or ExtraBold, 40 pt or larger</td><td data-l="Why">Readable from the back of a room.</td></tr><tr><td data-l="What">Body text</td><td data-l="Rule">Open Sans, 20 pt or larger</td><td data-l="Why">Same reason, and it keeps you to fewer words.</td></tr><tr><td data-l="What">Smallest text</td><td data-l="Rule">16 pt, for labels, captions, footers, and chart labels</td><td data-l="Why">Anything smaller disappears on a projector.</td></tr><tr><td data-l="What">Logo</td><td data-l="Rule">Bottom right, at least 1.75 in wide</td><td data-l="Why">Small, steady, and always in the same place.</td></tr><tr><td data-l="What">Color</td><td data-l="Rule">Oxnard Blue leads. Red is a small accent.</td><td data-l="Why">Keeps every deck looking like Oxnard Union.</td></tr><tr><td data-l="What">Contrast</td><td data-l="Rule">4.5 to 1 or better for text</td><td data-l="Why">People with low vision, and everyone in a bright room, can read it.</td></tr></tbody></table></div>
+  </section>
+  <section class="blk" id="setup">
+   <div class="blk-h"><h2>Slide setup</h2><span class="tag req">Required</span></div>
+   <p class="intro">Set the slide to 16:9 first, before you add anything. In PowerPoint: Design, Slide Size, Widescreen. In Google Slides: File, Page setup, Widescreen 16:9.</p>
+
+   <div class="figure-row"><div class="stage"><svg viewBox="0 0 1280 720" role="img" aria-labelledby="an-t an-d"><title id="an-t">Annotated slide layout</title>
+<desc id="an-d">A 16 by 9 slide with a label and headline at the top left, a white card with a bar chart in the middle, a source note at the bottom left, a slide number, and the logo at the bottom right. Dashed lines show the margins.</desc>
+<defs><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F7FC"/><stop offset=".55" stop-color="#E9EFFA"/><stop offset="1" stop-color="#FAF0F3"/></linearGradient></defs>
+<rect width="1280" height="720" fill="url(#wash)"/>
+<g stroke="#B50027" stroke-width="1.5" stroke-dasharray="7 7" opacity=".75"><line x1="77" y1="0" x2="77" y2="720"/><line x1="1203" y1="0" x2="1203" y2="720"/><line x1="0" y1="48" x2="1280" y2="48"/><line x1="0" y1="672" x2="1280" y2="672"/></g>
+<text x="77" y="92" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="21" letter-spacing="3" fill="#0033A1">CHART</text>
+<text x="77" y="160" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="53" fill="#001F61">Attendance rose all year</text>
+<rect x="77" y="214" width="1126" height="410" fill="#fff" stroke="#D5DDEE" stroke-width="1.5"/>
+<line x1="120" y1="560" x2="1160" y2="560" stroke="#D9DFEA" stroke-width="2"/><rect x="150" y="410" width="90" height="150" fill="#99ADD9"/><text x="195" y="400" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-weight="700" font-size="22" fill="#141B2D">92.1%</text><text x="195" y="592" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-size="21" fill="#141B2D">Aug</text><rect x="340" y="375" width="90" height="185" fill="#99ADD9"/><text x="385" y="365" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-weight="700" font-size="22" fill="#141B2D">93.4%</text><text x="385" y="592" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-size="21" fill="#141B2D">Sep</text><rect x="530" y="345" width="90" height="215" fill="#99ADD9"/><text x="575" y="335" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-weight="700" font-size="22" fill="#141B2D">94.0%</text><text x="575" y="592" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-size="21" fill="#141B2D">Oct</text><rect x="720" y="320" width="90" height="240" fill="#99ADD9"/><text x="765" y="310" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-weight="700" font-size="22" fill="#141B2D">94.6%</text><text x="765" y="592" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-size="21" fill="#141B2D">Nov</text><rect x="910" y="290" width="90" height="270" fill="#0033A1"/><text x="955" y="280" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-weight="700" font-size="22" fill="#141B2D">94.9%</text><text x="955" y="592" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-size="21" fill="#141B2D">Jan</text>
+<text x="77" y="661" font-family="Open Sans,Arial,sans-serif" font-size="21" fill="#4A5468">Source: sample data, 2026-27</text>
+<text x="965" y="661" text-anchor="end" font-family="Open Sans,Arial,sans-serif" font-size="21" fill="#4A5468">3</text>
+<rect x="1027" y="628" width="184" height="52" fill="none" stroke="#B50027" stroke-width="1.5" stroke-dasharray="5 4"/>
+<image href="assets/district/logos/svg/logo-horizontal-color.svg" x="1035" y="636" width="168" height="36"/>
+<g><rect x="1225" y="10" width="30" height="30" fill="#B50027"/><text x="1240" y="31" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">1</text></g><g><rect x="1225" y="70" width="30" height="30" fill="#B50027"/><text x="1240" y="91" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">2</text></g><g><rect x="1225" y="214" width="30" height="30" fill="#B50027"/><text x="1240" y="235" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">3</text></g><g><rect x="1225" y="626" width="30" height="30" fill="#B50027"/><text x="1240" y="647" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">4</text></g><g><rect x="900" y="610" width="30" height="30" fill="#B50027"/><text x="915" y="631" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">5</text></g><g><rect x="700" y="626" width="30" height="30" fill="#B50027"/><text x="715" y="647" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">6</text></g>
+<line x1="1225" y1="25" x2="1205" y2="48" stroke="#B50027" stroke-width="2"/>
+</svg></div>
+   <div><h3>Anatomy of a slide</h3><ol class="legend-n">
+    <li><span><b>Margins</b>The dashed lines. 0.8 in on the sides, 0.5 in on the top and bottom. Nothing but the background goes outside them.</span></li>
+    <li><span><b>Label and headline</b>A short blue label in capitals, then a headline that says the point of the slide.</span></li>
+    <li><span><b>Content</b>Starts about 2.2 in from the top. One idea per slide.</span></li>
+    <li><span><b>Logo</b>Bottom right, inside the margin, with clear space around it.</span></li>
+    <li><span><b>Slide number</b>Just left of the logo.</span></li>
+    <li><span><b>Source note</b>Bottom left, in the same type as the slide number.</span></li>
+   </ol></div></div>
+   <ul><li><b>Leave room to breathe.</b> About a third of every slide should be empty space. Crowded slides get skipped.</li>
+   <li><b>Use a simple grid.</b> One, two, or three equal columns with gaps about 0.25 in wide. Line things up on the left edge.</li>
+   <li><b>One idea per slide.</b> If the headline needs the word "and", it is probably two slides.</li>
+   <li><b>Use the background colors.</b> White or the soft blue wash for most slides. Oxnard Blue or navy for covers and big moments. Full red for one statement slide at most.</li></ul>
+  </section>
+  <section class="blk" id="logo">
+   <div class="blk-h"><h2>Logo</h2><span class="tag req">Required</span></div>
+   <p class="intro">The logo is the signature on your slide. Put it in the same place every time so people stop noticing it and start trusting it.</p>
+
+   <div class="grid g2" style="margin-bottom:16px">
+    <div class="ex good"><div class="art" style="background:linear-gradient(135deg,#F4F7FC,#E9EFFA)"><img src="assets/district/logos/svg/logo-horizontal-color.svg" alt="" style="position:absolute;right:6%;bottom:8%;width:26%"></div><div class="cap"><b>Light slide</b>Use the full-color horizontal logo, bottom right.</div></div>
+    <div class="ex good"><div class="art" style="background:#001F61"><img src="assets/district/logos/svg/logo-horizontal-white.svg" alt="" style="position:absolute;right:6%;bottom:8%;width:26%"></div><div class="cap"><b>Dark slide</b>Use the white horizontal logo on Oxnard Blue or navy.</div></div>
+    <div class="ex bad"><div class="art" style="background:#E20031"><img src="assets/district/logos/svg/logo-horizontal-white.svg" alt="" style="position:absolute;right:6%;bottom:8%;width:26%"></div><div class="cap"><b>On red</b>The logo gets lost on Oxnard Red. Put it on a white panel, or leave red slides for statements.</div></div>
+    <div class="ex bad"><div class="art" style="background:linear-gradient(135deg,#F4F7FC,#E9EFFA)"><img src="assets/district/logos/svg/logo-horizontal-color.svg" alt="" style="position:absolute;right:6%;bottom:8%;width:11%"></div><div class="cap"><b>Too small</b>Below 1.75 in wide on a 13.33 in slide, the words in the logo blur.</div></div>
+   </div>
+   <ul>
+    <li><b>Which one.</b> Horizontal full-color on light slides. Horizontal white on dark slides. Use the version with the tagline only for formal, dated pieces, like a one-time event. Everyday decks leave the tagline off, so they never look out of date.</li>
+    <li><b>Where.</b> Bottom right of every content slide, inside the margin. On a title slide, put it top left, about 2.9 in wide.</li>
+    <li><b>How big.</b> At least 1.75 in wide, and 2 in is better. Keep the shape: lock the aspect ratio before you resize (hold Shift and drag a corner).</li>
+    <li><b>Clear space.</b> Keep empty space on every side equal to the height of the capital letters in "OXNARD UNION". Text, photos, and the edge of the slide stay out of that space.</li>
+    <li><b>Never.</b> Stretch it, recolor it, add a shadow, rotate it, retype the name, or use a retired logo. See <a href="visual-identity.html#incorrect">incorrect logo use</a>.</li>
+    <li><b>Download.</b> Get the files from the <a href="visual-identity.html#logos">logo library</a>. Use PNG in PowerPoint and Google Slides, or SVG in newer PowerPoint.</li>
+   </ul>
+  </section>
+  <section class="blk" id="footer">
+   <div class="blk-h"><h2>Footer</h2><span class="tag req">Required</span></div>
+   <p class="intro">The footer is for facts people may need later: where a number came from, and which slide this is. Keep it quiet and keep it consistent.</p>
+
+   <div class="grid g3">
+    <div class="card flat"><h3>What goes in it</h3><ul><li>A source or note, bottom left.</li><li>The slide number, just left of the logo.</li><li>The logo, bottom right.</li></ul></div>
+    <div class="card flat"><h3>How it looks</h3><ul><li>Open Sans, 16 pt, dark gray (#4A5468) so it passes contrast.</li><li>Sits in a band about 0.5 in tall at the bottom.</li><li>Same place on every slide.</li></ul></div>
+    <div class="card flat"><h3>What to leave out</h3><ul><li>The date, unless the slide is about a date.</li><li>The district name typed out. The logo already says it.</li><li>The presenter name. Put that on the title slide.</li></ul></div>
+   </div>
+   <p style="margin-top:14px">Write the source in plain words: "Source: fall 2026 attendance report, as of Oct. 15." If a slide has no numbers and no claims, the footer can hold only the number and logo. On a title slide, hide the slide number.</p>
+  </section>
+  <section class="blk" id="type">
+   <div class="blk-h"><h2>Headings and type</h2><span class="tag req">Required</span></div>
+   <p class="intro">Two fonts, each with one job: Montserrat for headlines and Open Sans for everything you read. See the full <a href="typography.html#hierarchy">type hierarchy</a>.</p>
+<div class="tblwrap"><table class="tbl stack spec"><thead><tr><th scope="col">Element</th><th scope="col">Font and weight</th><th scope="col">Size</th><th scope="col">Notes</th></tr></thead><tbody><tr><td data-l="Element">Label above the headline</td><td data-l="Font and weight">Montserrat Bold, capitals, a little extra letter spacing</td><td data-l="Size">16 to 18 pt</td><td data-l="Notes">Oxnard Blue. Two or three words, like "Chart" or "The decision".</td></tr><tr><td data-l="Element">Headline</td><td data-l="Font and weight">Montserrat ExtraBold or Bold</td><td data-l="Size">40 to 60 pt</td><td data-l="Notes">Navy. Say the point: "Attendance rose all year", not "Attendance".</td></tr><tr><td data-l="Element">Subheading</td><td data-l="Font and weight">Montserrat Bold</td><td data-l="Size">28 to 32 pt</td><td data-l="Notes">Oxnard Blue or navy.</td></tr><tr><td data-l="Element">Body</td><td data-l="Font and weight">Open Sans Regular</td><td data-l="Size">20 to 24 pt</td><td data-l="Notes">Near-black (#141B2D). Left aligned.</td></tr><tr><td data-l="Element">Caption, label, footer</td><td data-l="Font and weight">Open Sans SemiBold or Regular</td><td data-l="Size">16 to 18 pt</td><td data-l="Notes">Dark gray (#4A5468) or near-black.</td></tr><tr><td data-l="Element">Big number</td><td data-l="Font and weight">Montserrat ExtraBold</td><td data-l="Size">54 to 80 pt</td><td data-l="Notes">Oxnard Blue. Put a plain-words label under it.</td></tr></tbody></table></div>
+   <ul style="margin-top:16px">
+    <li><b>Never go below 16 pt.</b> If the text will not fit, cut words. Do not shrink the type.</li>
+    <li><b>Keep it short.</b> A headline fits on two lines, about eight words. A slide holds about 30 to 40 words of body text.</li>
+    <li><b>Left align</b> almost everything. Do not center paragraphs or justify them.</li>
+    <li><b>Skip all capitals</b> except the small label above the headline.</li>
+    <li><b>Set the fonts once</b> in the slide master (PowerPoint: View, Slide Master. Google Slides: View, Theme builder) so every slide uses them.</li>
+    <li><b>No Montserrat on your computer?</b> Install it free from <a href="typography.html#primary">Typography</a>. Google Slides already has both fonts.</li>
+   </ul>
+  </section>
+  <section class="blk" id="color">
+   <div class="blk-h"><h2>Color and contrast</h2><span class="tag req">Required</span></div>
+   <p class="intro">Color should help people read, not just look good. Check contrast before you pick a pair.</p>
+
+   <div class="swatchrow" role="list" aria-label="Presentation colors">
+    <span role="listitem"><i style="background:#0033A1"></i>Oxnard Blue 0033A1</span><span role="listitem"><i style="background:#001F61"></i>Navy 001F61</span><span role="listitem"><i style="background:#CCD6EC"></i>Blue Tint 80% CCD6EC</span><span role="listitem"><i style="background:#99ADD9"></i>Blue Tint 60% 99ADD9</span><span role="listitem"><i style="background:#FFFFFF"></i>White</span><span role="listitem"><i style="background:#141B2D"></i>Near-black 141B2D</span><span role="listitem"><i style="background:#E20031"></i>Oxnard Red E20031</span></div>
+   <ul>
+    <li><b>Blue leads.</b> Use Oxnard Blue and its tints for shapes, headings, buttons, and charts.</li>
+    <li><b>Red is a small accent.</b> Use it for one thing per slide, like a single warning, a thin rule, or one highlighted number. Keep it under about one tenth of the slide. One full-red statement slide per deck is the most you need.</li>
+    <li><b>Do not add colors.</b> Until the district defines more, stay with the <a href="colors.html">palette</a>.</li>
+    <li><b>Never red on blue, or blue on red.</b> They vibrate and measure about 2 to 1. Separate them with white.</li>
+    <li><b>Never color alone.</b> If red means "needs focus", also write "Needs focus".</li>
+   </ul>
+   <h3>Tested pairs</h3><p class="small muted">Text needs 4.5 to 1. Large text (24 pt or bigger) needs 3 to 1. These ratios were calculated, not guessed.</p>
+   <div class="pairs"><div class="pair"><div class="s" style="background:#0033A1;color:#FFFFFF">Aa</div><div class="r"><span>White on Oxnard Blue<br><span class="muted">10.6:1</span></span><span class="pill ok">Passes for any text</span></div></div><div class="pair"><div class="s" style="background:#001F61;color:#FFFFFF">Aa</div><div class="r"><span>White on navy<br><span class="muted">15.3:1</span></span><span class="pill ok">Passes for any text</span></div></div><div class="pair"><div class="s" style="background:#FFFFFF;color:#141B2D">Aa</div><div class="r"><span>Near-black on white<br><span class="muted">17.2:1</span></span><span class="pill ok">Passes for any text</span></div></div><div class="pair"><div class="s" style="background:#FFFFFF;color:#4A5468">Aa</div><div class="r"><span>Dark gray on white<br><span class="muted">7.6:1</span></span><span class="pill ok">Passes for any text</span></div></div><div class="pair"><div class="s" style="background:#CCD6EC;color:#0033A1">Aa</div><div class="r"><span>Oxnard Blue on Blue Tint 80%<br><span class="muted">7.2:1</span></span><span class="pill ok">Passes for any text</span></div></div><div class="pair"><div class="s" style="background:#CCD6EC;color:#141B2D">Aa</div><div class="r"><span>Near-black on Blue Tint 80%<br><span class="muted">11.8:1</span></span><span class="pill ok">Passes for any text</span></div></div><div class="pair"><div class="s" style="background:#E20031;color:#FFFFFF">Aa</div><div class="r"><span>White on Oxnard Red<br><span class="muted">4.9:1</span></span><span class="pill ok">Passes for any text</span></div></div><div class="pair"><div class="s" style="background:#0033A1;color:#E20031">Aa</div><div class="r"><span>Red on Oxnard Blue<br><span class="muted">2.2:1</span></span><span class="pill fail">Fails</span></div></div><div class="pair"><div class="s" style="background:#FFFFFF;color:#99ADD9">Aa</div><div class="r"><span>Light blue (#99ADD9) text on white<br><span class="muted">2.2:1</span></span><span class="pill fail">Fails</span></div></div></div>
+  </section>
+  <section class="blk" id="lists">
+   <div class="blk-h"><h2>Lists</h2><span class="tag rec">Recommended</span></div>
+   <p class="intro">Lists are easy to scan when they are short and look alike.</p>
+
+   <ul><li><b>Use the real list buttons.</b> Typing a dash or a number by hand breaks spacing and screen readers.</li>
+   <li><b>Bullets</b> when order does not matter. <b>Numbers</b> only when order matters, like steps.</li>
+   <li><b>Five items or fewer</b>, about 12 words each. Start each with the same kind of word.</li>
+   <li><b>Two levels at most.</b> If you need three, make a second slide.</li>
+   <li><b>Space them out.</b> About 8 pt between items so each one stands alone.</li>
+   <li><b>Style.</b> Square bullets in Oxnard Blue, text in near-black, 20 pt or larger.</li></ul>
+  </section>
+  <section class="blk" id="tables">
+   <div class="blk-h"><h2>Tables</h2><span class="tag req">Required</span></div>
+   <p class="intro">A good table lets someone find one number in a few seconds.</p>
+
+   <div class="grid g2" style="margin-bottom:16px">
+    <div class="ex good"><div class="art" style="background:#fff;padding:12px;aspect-ratio:auto;min-height:160px;display:block"><table class="mini" style="font-size:12.5px"><thead><tr style="background:#E6EBF5;color:#001F61;border-bottom:2px solid #0033A1"><th style="text-align:left;padding:7px 8px;font-family:Montserrat,Arial,sans-serif">School</th><th style="text-align:right;padding:7px 8px;font-family:Montserrat,Arial,sans-serif">Rate (%)</th><th style="text-align:right;padding:7px 8px;font-family:Montserrat,Arial,sans-serif">Change</th></tr></thead><tbody>
+<tr style="border-bottom:1px solid #D9DFEA"><td style="padding:7px 8px;font-weight:700">School A</td><td style="padding:7px 8px;text-align:right">95.4</td><td style="padding:7px 8px;text-align:right">+1.2</td></tr>
+<tr style="border-bottom:1px solid #D9DFEA"><td style="padding:7px 8px;font-weight:700">School B</td><td style="padding:7px 8px;text-align:right">94.8</td><td style="padding:7px 8px;text-align:right">+0.9</td></tr>
+<tr style="border-bottom:1px solid #D9DFEA"><td style="padding:7px 8px;font-weight:700">School C</td><td style="padding:7px 8px;text-align:right">93.6</td><td style="padding:7px 8px;text-align:right"><b>Down 0.4</b></td></tr></tbody></table></div><div class="cap"><b>Easy to read</b>Light header, thin lines, text left, numbers right, bold first column.</div></div>
+    <div class="ex bad"><div class="art" style="background:#fff;padding:12px;aspect-ratio:auto;min-height:160px;display:block"><table class="mini" style="font-size:9px;border:2px solid #000"><tbody>
+<tr><td colspan="3" style="border:1px solid #000;text-align:center;padding:3px;background:#2EAA4A;color:#fff;font-weight:700">ATTENDANCE REPORT FOR ALL SCHOOLS IN THE DISTRICT</td></tr>
+<tr><td style="border:1px solid #000;padding:3px;text-align:center">School</td><td style="border:1px solid #000;padding:3px;text-align:center">Rate</td><td style="border:1px solid #000;padding:3px;text-align:center">Change</td></tr>
+<tr><td style="border:1px solid #000;padding:3px;text-align:center">School A</td><td style="border:1px solid #000;padding:3px;text-align:center">95.4</td><td style="border:1px solid #000;padding:3px;text-align:center;color:#2EAA4A">+1.2</td></tr>
+<tr><td style="border:1px solid #000;padding:3px;text-align:center">School B</td><td style="border:1px solid #000;padding:3px;text-align:center">94.8</td><td style="border:1px solid #000;padding:3px;text-align:center;color:#2EAA4A">+0.9</td></tr>
+<tr><td style="border:1px solid #000;padding:3px;text-align:center">School C</td><td style="border:1px solid #000;padding:3px;text-align:center">93.6</td><td style="border:1px solid #000;padding:3px;text-align:center;color:#E20031">-0.4</td></tr></tbody></table></div><div class="cap"><b>Hard to read</b>Merged title cell, heavy borders, tiny centered text, and red and green as the only signal.</div></div>
+   </div>
+   <ul>
+    <li><b>Header row.</b> Oxnard Blue Tint (#E6EBF5) with navy bold text, or Oxnard Blue with white bold text. Add a 2 pt Oxnard Blue line under it. In PowerPoint, check Header Row on the Table Design tab.</li>
+    <li><b>Rules.</b> Thin horizontal lines only (#D9DFEA). No vertical lines and no heavy boxes. Light banding is optional.</li>
+    <li><b>Text.</b> 18 pt, never below 16 pt. Rows at least 0.5 in tall. Cell padding of about 0.1 in.</li>
+    <li><b>Align.</b> Text on the left. Numbers on the right, so the digits line up. Put units in the column header, like "Rate (%)".</li>
+    <li><b>Keep it small.</b> Five columns and seven rows is a lot. If you need more, show the top rows and put the rest in an appendix.</li>
+    <li><b>No merged or split cells.</b> Screen readers lose their place.</li>
+    <li><b>Show what matters.</b> Make one row or column bold. Say it in words too, such as "Down 0.4".</li>
+    <li><b>Make it a real table.</b> Never paste a picture of a table.</li>
+   </ul>
+  </section>
+  <section class="blk" id="charts">
+   <div class="blk-h"><h2>Charts</h2><span class="tag req">Required</span></div>
+   <p class="intro">A chart should make one point, fast. If you cannot say the point in one sentence, the chart is not ready.</p>
+
+   <div class="grid g2" style="margin-bottom:16px">
+    <div class="ex good"><div class="art" style="background:#fff;aspect-ratio:16/10"><svg viewBox="0 0 400 250" role="img" aria-label="Good chart: a title that states the takeaway, four bars with values on them, one bar highlighted in Oxnard Blue, and a source line."><rect width="400" height="250" fill="#fff"/>
+<text x="16" y="26" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="15" fill="#001F61">Tutoring helps most in math</text>
+<line x1="40" y1="175" x2="390" y2="175" stroke="#D9DFEA"/><line x1="40" y1="125" x2="390" y2="125" stroke="#EEF2FA"/><line x1="40" y1="75" x2="390" y2="75" stroke="#EEF2FA"/><rect x="50" y="75" width="52" height="100" fill="#0033A1"/><text x="76" y="68" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-weight="700" font-size="13" fill="#141B2D">84%</text><text x="76" y="196" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-size="12" fill="#141B2D">Math</text><rect x="135" y="87" width="52" height="88" fill="#99ADD9"/><text x="161" y="80" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-weight="700" font-size="13" fill="#141B2D">77%</text><text x="161" y="196" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-size="12" fill="#141B2D">Science</text><rect x="220" y="83" width="52" height="92" fill="#99ADD9"/><text x="246" y="76" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-weight="700" font-size="13" fill="#141B2D">82%</text><text x="246" y="196" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-size="12" fill="#141B2D">English</text><rect x="305" y="93" width="52" height="82" fill="#99ADD9"/><text x="331" y="86" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-weight="700" font-size="13" fill="#141B2D">78%</text><text x="331" y="196" text-anchor="middle" font-family="Open Sans,Arial,sans-serif" font-size="12" fill="#141B2D">History</text>
+<text x="16" y="236" font-family="Open Sans,Arial,sans-serif" font-size="11" fill="#4A5468">Source: sample data, fall semester</text></svg></div><div class="cap"><b>Clear</b>Title states the point. One highlight. Values on the bars. Source line.</div></div>
+    <div class="ex bad"><div class="art" style="background:#fff;aspect-ratio:16/10"><svg viewBox="0 0 400 250" role="img" aria-label="Bad chart: a vague title, bars in five different colors with a 3D look, heavy dark gridlines, no values on the bars, and a tiny legend far from the data."><rect width="400" height="250" fill="#fff"/>
+<text x="16" y="22" font-family="Open Sans,Arial,sans-serif" font-size="11" fill="#999">Chart 1</text>
+<g stroke="#222" stroke-width="1.4"><line x1="30" y1="40" x2="390" y2="40"/><line x1="30" y1="75" x2="390" y2="75"/><line x1="30" y1="110" x2="390" y2="110"/><line x1="30" y1="145" x2="390" y2="145"/><line x1="30" y1="175" x2="390" y2="175"/></g><polygon points="44,175 44,105 84,97 96,103 96,167 84,175" fill="#E20031" stroke="#000" stroke-width="1"/><polygon points="112,175 112,80 152,72 164,78 164,167 152,175" fill="#2EAA4A" stroke="#000" stroke-width="1"/><polygon points="180,175 180,115 220,107 232,113 232,167 220,175" fill="#F5A300" stroke="#000" stroke-width="1"/><polygon points="248,175 248,90 288,82 300,88 300,167 288,175" fill="#7A3FB5" stroke="#000" stroke-width="1"/><polygon points="316,175 316,130 356,122 368,128 368,167 356,175" fill="#00A5C8" stroke="#000" stroke-width="1"/>
+<g font-family="Open Sans,Arial,sans-serif" font-size="7" fill="#555"><rect x="16" y="214" width="8" height="8" fill="#E20031"/><text x="28" y="221">Series 1</text><rect x="70" y="214" width="8" height="8" fill="#2EAA4A"/><text x="82" y="221">Series 2</text><rect x="124" y="214" width="8" height="8" fill="#F5A300"/><text x="136" y="221">Series 3</text><rect x="178" y="214" width="8" height="8" fill="#7A3FB5"/><text x="190" y="221">Series 4</text><rect x="232" y="214" width="8" height="8" fill="#00A5C8"/><text x="244" y="221">Series 5</text></g></svg></div><div class="cap"><b>Confusing</b>Vague title, 3D bars, five colors, heavy lines, no values, a tiny legend.</div></div>
+   </div>
+   <h3>Pick the chart that answers your question</h3><div class="tblwrap"><table class="tbl stack spec"><thead><tr><th scope="col">You want to show</th><th scope="col">Use</th><th scope="col">Tip</th></tr></thead><tbody><tr><td data-l="You want to show">How groups compare</td><td data-l="Use">Bar chart</td><td data-l="Tip">Use horizontal bars when the labels are long. Sort from largest to smallest.</td></tr><tr><td data-l="You want to show">A change over time</td><td data-l="Use">Line chart</td><td data-l="Tip">Four lines at most. Label the lines directly.</td></tr><tr><td data-l="You want to show">How a total divides up</td><td data-l="Use">One stacked bar</td><td data-l="Tip">Pie and donut charts are hard to compare. Skip them unless you have two or three slices.</td></tr><tr><td data-l="You want to show">Two things that move together</td><td data-l="Use">Scatter plot</td><td data-l="Tip">Add one sentence that says what the pattern means.</td></tr><tr><td data-l="You want to show">Exact numbers</td><td data-l="Use">A table</td><td data-l="Tip">If people need the number, give them the number.</td></tr></tbody></table></div>
+   <h3 style="margin-top:20px">Build it in seven steps</h3>
+   <ol class="steps-n">
+    <li><span><b>Write the takeaway first.</b> Make it the slide headline, like "Attendance rose all year".</span></li>
+    <li><span><b>Choose the chart</b> from the table above.</span></li>
+    <li><span><b>Use brand colors.</b> Make the bar or line that matters Oxnard Blue (#0033A1). Make the others Blue Tint 60% (#99ADD9). Add Oxnard Red only to flag one problem.</span></li>
+    <li><span><b>Label the data.</b> Put values on the bars or at the end of lines. Remove the legend if you can. Keep gridlines pale (#E3E9F4) or remove them.</span></li>
+    <li><span><b>Keep it honest.</b> Bars start at zero. Say the unit (%, students, dollars). No 3D, no shadows.</span></li>
+    <li><span><b>Make the type big enough.</b> 16 pt for every label. If it does not fit, show fewer categories.</span></li>
+    <li><span><b>Add the source</b> in the footer, and <b>alt text</b> that gives the takeaway and the key numbers.</span></li>
+   </ol>
+   <h3>Make it work for everyone</h3>
+   <ul>
+    <li><b>Do not rely on color alone.</b> Blue and light blue also differ in lightness, so they still read in black and white. Test by printing in grayscale.</li>
+    <li><b>Never pair red with green.</b> Many people cannot tell them apart.</li>
+    <li><b>Alt text example:</b> "Bar chart of attendance rate by month, August to January. Attendance rose from 92.1 percent to 94.9 percent."</li>
+    <li><b>Keep the data editable.</b> Use PowerPoint's Insert, Chart, or Google Slides' Insert, Chart, so you can fix a number later. See <a href="presentations.html#start">using Google Sheets data</a>.</li>
+   </ul>
+  </section>
+  <section class="blk" id="images">
+   <div class="blk-h"><h2>Photos and image frames</h2><span class="tag req">Required</span></div>
+   <p class="intro">Photos make a deck feel human. Treat them with care.</p>
+
+   <ul>
+    <li><b>Real people, real moments.</b> Follow the <a href="photography.html">photography guidelines</a>: candid, bright, and inclusive.</li>
+    <li><b>Crop, do not squash.</b> Use the Crop tool (Picture Format, Crop) so faces stay the right shape. Do not stretch a photo to fit a frame.</li>
+    <li><b>Give photos a frame.</b> Align every photo to the grid and the margins. Sharp square corners match the flat template look.</li>
+    <li><b>Keep text off busy photos.</b> If you need words on a photo, put them on a solid panel.</li>
+    <li><b>Caption it.</b> 16 pt, dark gray, directly under the photo. Add "Photo: Name, School" when it helps.</li>
+    <li><b>Add alt text.</b> One or two plain sentences about what matters. Mark decorative images as decorative.</li>
+    <li><b>Permissions first.</b> Check that each student's family has not opted out of media release. Do not use full names with photos without permission. Never show student IDs, schedules, or screens with student data.</li>
+    <li><b>Stock photos.</b> Use only images you are licensed to use. Credit the source when the license asks.</li>
+   </ul>
+  </section>
+  <section class="blk" id="links">
+   <div class="blk-h"><h2>Links and buttons</h2><span class="tag req">Required</span></div>
+   <p class="intro">Links should be easy to see, and easy to understand before you click.</p>
+
+   <div class="grid g2">
+    <div class="card flat"><h3>Text links</h3>
+     <p>On light slides, a link is <a href="#links">Oxnard Blue and underlined</a>. Do not remove the underline.</p>
+     <ul><li>Say where it goes: "Read the 2026-27 bell schedule".</li><li>Never write "click here" or paste a long address.</li><li>If a link opens a PDF, say so.</li></ul></div>
+    <div class="card flat"><h3>Buttons</h3>
+     <p><span class="btn sm" style="border-radius:0">Register now</span> <span class="btn sm ghost" style="border-radius:0;border-color:var(--blue);color:var(--link)">View the agenda</span></p>
+     <ul><li>Primary: Oxnard Blue box, white bold text, 18 pt, at least 0.6 in tall.</li><li>Secondary: white box, Oxnard Blue outline and text.</li><li>One primary button per slide.</li></ul></div>
+   </div>
+   <h3 style="margin-top:18px">How to add a link</h3>
+   <ol class="steps-n">
+    <li><span>Select the text, or click the edge of the button shape.</span></li>
+    <li><span>Press <span class="kbd">Ctrl</span> + <span class="kbd">K</span> on Windows or <span class="kbd">Cmd</span> + <span class="kbd">K</span> on a Mac. Both PowerPoint and Google Slides use this shortcut.</span></li>
+    <li><span>Paste the address and press Enter. Click the link in Slide Show view to test it.</span></li>
+   </ol>
+   <p><b>Dark slides.</b> A blue link disappears on a dark background. Use a button instead: white box, navy text.</p>
+   <p><b>Handouts and PDFs.</b> Links still work in a PDF. On paper, also print the short address in the footer.</p>
+  </section>
+  <section class="blk" id="access">
+   <div class="blk-h"><h2>Accessibility check</h2><span class="tag req">Required</span></div>
+   <p class="intro">Accessible slides are not extra work at the end. Most of it is done when you use real titles, real lists, and real tables.</p>
+
+   <p>These steps make a deck readable with a screen reader and a magnifier. They take about five minutes.</p>
+   <ol class="steps-n">
+    <li><span><b>Every slide has a unique title.</b> Screen readers use titles to move around. Use the Title placeholder, not a text box. If a slide should not show a title, hide it off the slide edge rather than deleting it.</span></li>
+    <li><span><b>Check the reading order.</b> PowerPoint: Home, Arrange, Selection Pane. Items are read from the bottom of the list to the top. Put the title first and the logo and footer last.</span></li>
+    <li><span><b>Add alt text</b> to every picture, chart, and shape that carries meaning. Right-click, then Edit Alt Text (PowerPoint) or Alt text (Google Slides). Mark decoration as decorative.</span></li>
+    <li><span><b>Check contrast.</b> Use only pairs from the tested list above.</span></li>
+    <li><span><b>Run the checker.</b> PowerPoint: Review, Check Accessibility, and fix what it lists. Google Slides has no built-in checker, so use the checklist below.</span></li>
+    <li><span><b>Set the language.</b> PowerPoint: Review, Language. English (United States), or Spanish for a Spanish deck.</span></li>
+    <li><span><b>Add captions</b> to any video, and check that they are accurate.</span></li>
+    <li><span><b>Export a tagged PDF if you need a PDF.</b> PowerPoint: File, Save As, PDF, Options, check "Document structure tags for accessibility". A tagged PDF keeps titles, reading order, and alt text. Google Slides PDFs may lose some of this, so share the Slides link when you can.</span></li>
+   </ol>
+   <p class="small muted">The target is WCAG 2.1 Level AA. See the full <a href="accessibility.html">accessibility page</a>.</p>
+  </section>
+  <section class="blk" id="checklist">
+   <div class="blk-h"><h2>Before you share</h2><span class="tag req">Required</span></div>
+   <p class="intro">Tick each box. Print it and keep it by your desk if that helps.</p>
+<ul class="check"><li><input type="checkbox" id="p0"><label for="p0">The slide is 16:9 and nothing sits outside the margins.</label></li><li><input type="checkbox" id="p1"><label for="p1">Every headline says the point of its slide, in 40 pt or larger.</label></li><li><input type="checkbox" id="p2"><label for="p2">No text is smaller than 16 pt, and body text is 20 pt or larger.</label></li><li><input type="checkbox" id="p3"><label for="p3">The logo is bottom right, at least 1.75 in wide, not stretched, with clear space.</label></li><li><input type="checkbox" id="p4"><label for="p4">The footer has a source note and slide number, and nothing extra.</label></li><li><input type="checkbox" id="p5"><label for="p5">Colors come from the palette, and red is used sparingly.</label></li><li><input type="checkbox" id="p6"><label for="p6">Every text and background pair passes 4.5 to 1.</label></li><li><input type="checkbox" id="p7"><label for="p7">Lists use the real list buttons, five items or fewer.</label></li><li><input type="checkbox" id="p8"><label for="p8">Tables are real tables with a header row, numbers on the right, and no merged cells.</label></li><li><input type="checkbox" id="p9"><label for="p9">Each chart makes one point, has values labeled, and a source note.</label></li><li><input type="checkbox" id="p10"><label for="p10">No meaning depends on color alone.</label></li><li><input type="checkbox" id="p11"><label for="p11">Every photo and chart has alt text, and photos are cropped, not stretched.</label></li><li><input type="checkbox" id="p12"><label for="p12">Links have descriptive text, and dark slides use buttons for links.</label></li><li><input type="checkbox" id="p13"><label for="p13">Photo permissions are checked, and no student data is on screen.</label></li><li><input type="checkbox" id="p14"><label for="p14">The accessibility checker shows no errors, and the language is set.</label></li><li><input type="checkbox" id="p15"><label for="p15">I read the deck once as if I were seeing it for the first time.</label></li></ul><div class="printbar"><button class="btn sm" type="button" data-print>Print this checklist</button></div>
+  </section>
+
+ </div>
+</div>
+<script>
+
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)}));
+});
+</script>
+</main>
+<footer class="ftr">
+ <div class="wrap cols">
+  <div>
+   <h4>OUHSD Brand Center</h4>
+   <p class="small muted">Everything you need to represent our district and schools consistently, accurately and accessibly.</p>
+   <p class="small"><b>Brand owner:</b> OUHSD Communications<br><b>Contact:</b> Teo Lopez, Web and Multimedia Coordinator<br><button class="copy" data-copy="teo.lopez@oxnardunion.org">teo.lopez@oxnardunion.org</button></p>
+   <p class="small muted">Last updated December 10, 2026</p>
+  </div>
+  <div>
+   <h4>Get help</h4>
+   <ul class="small">
+    <li><a href="support.html#request">Request brand support</a></li>
+    <li><a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20design%20review%20request">Ask for a design review</a></li>
+    <li><a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20request%20an%20update">Request an update</a></li>
+    <li><a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20outdated%20asset%20report">Report an outdated asset</a></li>
+    <li><a href="../index.html">Communications Hub</a></li>
+   </ul>
+  </div>
+  <div>
+   <h4>Legend</h4>
+   <ul class="small legend" style="display:grid;gap:8px">
+    <li><span class="tag req">Required</span> Must be followed</li>
+    <li><span class="tag rec">Recommended</span> Preferred practice</li>
+    <li><span class="tag ava">Available</span> Optional resource</li>
+    <li><span class="tag draft">Draft</span> Pending review</li>
+   </ul>
+  </div>
+ </div>
+</footer>
+<script src="assets/schools.js"></script>
+<script src="assets/bc.js"></script>
+</body>
+</html>

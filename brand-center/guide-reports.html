@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Build an 8.5 x 11 report without a template · Oxnard Union Brand Center</title>
+<meta name="description" content="How to build an on-brand, accessible 8.5 by 11 report from scratch: page setup, logo, headings, tables, charts, accessibility, and a checklist, with a sample report.">
+<meta name="theme-color" content="#0033A1">
+<link rel="icon" href="assets/district/logos/png/logo-stacked-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/bc.css">
+<style>
+ .stage{background:#fff;border:1px solid var(--line-2);border-radius:var(--r-s);padding:10px;color:#141B2D}
+ .stage svg,.stage img{display:block;width:100%;height:auto}
+ .figure-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start;margin:8px 0 8px}
+ @media (max-width:900px){.figure-row{grid-template-columns:1fr}}
+ .legend-n{list-style:none;padding:0;margin:0;counter-reset:n}
+ .legend-n li{counter-increment:n;display:flex;gap:12px;align-items:flex-start;margin:0 0 12px}
+ .legend-n li::before{content:counter(n);flex:none;width:26px;height:26px;background:#B50027;color:#fff;font:700 14px/26px var(--head);text-align:center}
+ .legend-n b{display:block}
+ .spec td:first-child,.spec th:first-child{font-weight:700;white-space:nowrap}
+ .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+ .why .card h3{font-size:1rem;margin:0 0 6px}
+ .why .card p{margin:0;font-size:14px;color:var(--muted)}
+ .pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+ @media (max-width:800px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .pages figure{margin:0}
+ .pages img{width:100%;height:auto;border:1px solid var(--line-2);background:#fff}
+ .pages figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+ .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ @media (max-width:800px){.ba{grid-template-columns:1fr}}
+ .ba .stage{padding:8px}
+ .mini{width:100%;border-collapse:collapse;font:400 11px/1.3 "Open Sans",Arial,sans-serif;color:#141B2D;background:#fff}
+ .swatchrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+ .swatchrow span{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);padding:4px 10px 4px 4px;border:1px solid var(--line);background:var(--panel)}
+ .swatchrow i{width:22px;height:22px;display:block;border:1px solid rgba(0,0,0,.15)}
+ .kbd{font:700 12px var(--mono);padding:2px 6px;border:1px solid var(--line-2);border-radius:5px;background:var(--panel-2)}
+ .steps-n{counter-reset:s;list-style:none;padding:0;margin:0 0 1em}
+ .steps-n li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;margin:0 0 10px}
+ .steps-n li::before{content:counter(s);flex:none;width:26px;height:26px;background:var(--blue);color:#fff;font:700 14px/26px var(--head);text-align:center}
+ .printbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+ @media print{
+  body.printing .pagehead,body.printing .layout>nav,body.printing .layout>div>section:not(#checklist){display:none!important}
+  body.printing{background:#fff;color:#000}
+  body.printing #checklist .printbar{display:none}
+  body.printing .check li{break-inside:avoid;padding:2px 0;font-size:11pt;line-height:1.3}
+  body.printing #checklist{margin:0;padding:0}
+  body.printing #checklist .blk-h h2{font-size:18pt}
+  @page{margin:.5in}
+  body.printing .check input{appearance:auto}
+  #checklist{break-before:avoid}
+ }
+</style>
+</head>
+<body data-root="" class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+ <div class="wrap">
+  <div class="hdr-top">
+   <a class="brandmark" href="index.html" aria-label="OUHSD Brand Center home">
+    <img class="bmc" src="assets/district/logos/svg/logo-horizontal-color.svg" alt="" width="160" height="34">
+    <img class="bmw" src="assets/district/logos/svg/logo-horizontal-white.svg" alt="" width="160" height="34">
+    <span>Brand<br>Center</span></a>
+   <button class="searchbtn" type="button" data-search="" aria-label="Search the Brand Center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search logos, templates, colors...</span><kbd>/</kbd></button>
+   <a class="btn sm support" href="support.html#request">Request support</a>
+   <button class="iconbtn" type="button" id="themeBtn" aria-label="Switch light or dark mode"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+   <button class="iconbtn menubtn" type="button" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="brand.html">Brand</a><a href="visual-identity.html">Logos</a><a href="colors.html">Colors</a><a href="typography.html">Typography</a><a href="photography.html">Photography</a><a href="video.html">Video</a><a href="digital-social.html">Digital & Social</a><a href="writing.html">Writing</a><a href="accessibility.html">Accessibility</a><a href="templates.html" aria-current="page">Templates</a><a href="schools/index.html">Schools</a></nav>
+ </div>
+</header>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+ <div class="drawer-head"><b>Brand Center</b><button class="iconbtn" type="button" id="drawerClose" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <a href="index.html">Home<small>Quick actions</small></a><a href="brand.html">Brand<small>Mission, voice, naming</small></a><a href="visual-identity.html">Logos<small>Visual identity and downloads</small></a><a href="colors.html">Colors<small>HEX, RGB, CMYK, Pantone</small></a><a href="typography.html">Typography<small>Fonts and hierarchy</small></a><a href="photography.html">Photography<small>Style and permissions</small></a><a href="video.html">Video<small>Graphics, captions, livestream</small></a><a href="digital-social.html">Digital & Social<small>Web, social, sizes</small></a><a href="writing.html">Writing<small>Names, style, Spanish</small></a><a href="accessibility.html">Accessibility<small>Contrast, alt text, PDFs</small></a><a href="templates.html">Templates<small>Canva and downloads</small></a><a href="schools/index.html">Schools<small>School brand centers</small></a><a href="support.html">Support<small>Requests and contact</small></a>
+</div>
+<main id="main" tabindex="-1">
+<header class="pagehead"><div class="wrap">
+ <div class="crumbs"><a href="index.html">Brand Center</a> / <a href="templates.html">Templates</a> / Build a report</div>
+ <h1>Build a report without a template</h1>
+ <p class="lead">Writing an 8.5 by 11 report? Follow these rules so it looks like Oxnard Union, reads quickly, and works for everyone. Start by looking at the sample.</p>
+ <div class="meta"><span>Sample report included</span><span>One-page checklist</span><span>Updated December 10, 2026</span></div>
+</div></header>
+<div class="wrap layout">
+ <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#example">See an example</a><a href="#glance">Rules at a glance</a><a href="#page">Page setup</a><a href="#anatomy">Page 1 and the logo</a><a href="#header">Header and footer</a><a href="#headings">Heading styles</a><a href="#body-text">Body text</a><a href="#structure">Summary and contents</a><a href="#lists">Lists</a><a href="#tables">Tables</a><a href="#charts">Charts and figures</a><a href="#access">Accessibility</a><a href="#spanish">English and Spanish</a><a href="#checklist">Checklist</a></nav>
+ <div>
+<div class="callout" style="margin:8px 0 24px"><b>Starting from a template is easiest.</b> If you would rather build your own report, these rules give you the same look and the same accessibility. The <a href="templates.html#reports">report templates</a> already follow them.</div>
+  <section class="blk" id="example">
+   <div class="blk-h"><h2>See what a good report looks like</h2><span class="tag ava">Available</span></div>
+   <p class="intro">A picture is worth more than a rule. This four-page sample report follows every rule below. Notice how fast you can find the decision.</p>
+
+   <div class="pages">
+    <figure><img src="../templates/reports/thumbs/example-1.jpg" alt="Page 1 of the sample report. Logo, title 'Should we add a second tutoring period next fall?', a decision box, a summary, and three key numbers." loading="lazy" width="760" height="983"><figcaption>Page 1. The decision is first.</figcaption></figure>
+    <figure><img src="../templates/reports/thumbs/example-2.jpg" alt="Page 2 of the sample report. A bar chart comparing pass rates for students who attended tutoring with those who did not." loading="lazy" width="760" height="983"><figcaption>Page 2. A chart that makes one point.</figcaption></figure>
+    <figure><img src="../templates/reports/thumbs/example-3.jpg" alt="Page 3 of the sample report. A requests table and a comparison of three options, with option B marked recommended." loading="lazy" width="760" height="983"><figcaption>Page 3. Options side by side.</figcaption></figure>
+    <figure><img src="../templates/reports/thumbs/example-4.jpg" alt="Page 4 of the sample report. Next steps with owners and due dates, risks, and an appendix about the data." loading="lazy" width="760" height="983"><figcaption>Page 4. Who does what, by when.</figcaption></figure>
+   </div>
+   <div class="actions" style="margin-bottom:22px"><a class="btn sm" href="../templates/reports/OUHSD-Report-Example-Decision.docx" download>Download the Word file</a><a class="btn ghost sm" href="../templates/reports/OUHSD-Report-Example-Decision.pdf">Open the PDF</a></div>
+   <p class="small muted" style="max-width:760px">The numbers are made up. Use the Word file as a starter: save a copy, replace the words, and delete what you do not need. It works in Google Docs too: upload it to Drive and open it with Google Docs. In both, the heading styles, table styles, and header and footer carry over.</p>
+   <h3 style="margin-top:22px">Why it helps people decide</h3>
+   <div class="why">
+    <div class="card flat"><h3>The decision comes first</h3><p>A reader sees what is being asked, the cost, and the deadline before page 1 ends.</p></div>
+    <div class="card flat"><h3>Options sit side by side</h3><p>A table compares choices on the same few facts, so no one has to dig through paragraphs.</p></div>
+    <div class="card flat"><h3>The same layout every time</h3><p>When every report is built the same way, readers learn where things are and read faster.</p></div>
+    <div class="card flat"><h3>Everyone can read it</h3><p>Real headings, alt text, and strong contrast work for screen readers, magnifiers, and printers.</p></div>
+   </div>
+   <h3 style="margin-top:22px">Before and after</h3>
+   <div class="ba">
+    <div><div class="stage" style="max-width:360px"><svg viewBox="0 0 612 792" role="img" aria-label="A hard-to-read report page: a plain bold title, then a solid block of small text with no headings, no lists, and no clear decision."><rect width="612" height="792" fill="#fff"/>
+<text x="54" y="66" font-family="Times New Roman,serif" font-weight="700" font-size="16" fill="#000">Tutoring Report</text>
+<rect x="54" y="86.0" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="98.4" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="110.8" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="123.2" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="135.6" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="148.0" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="160.4" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="172.8" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="185.2" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="197.60000000000002" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="210.0" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="222.4" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="234.8" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="247.20000000000002" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="259.6" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="272.0" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="284.4" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="296.8" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="309.20000000000005" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="321.6" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="334.0" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="346.40000000000003" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="358.8" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="371.2" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="383.6" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="396.0" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="408.40000000000003" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="420.8" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="433.2" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="445.6" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="458.0" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="470.40000000000003" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="482.8" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="495.2" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="507.6" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="520.0" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="532.4000000000001" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="544.8" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="557.2" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="569.6" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="582.0" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="594.4000000000001" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="606.8000000000001" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="619.2" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="631.6" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="644.0" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="656.4" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="668.8000000000001" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="681.2" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="693.6" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="706.0" width="504" height="4.2" fill="#7B8394"/><rect x="54" y="718.4" width="252" height="4.2" fill="#7B8394"/>
+<text x="306" y="752" text-anchor="middle" font-family="Times New Roman,serif" font-size="9" fill="#666">1</text></svg></div><p class="small"><b>Before.</b> A wall of small text. No headings, no list, no table. The reader has to hunt for the point.</p></div>
+    <div><div class="stage" style="max-width:360px"><img src="../templates/reports/thumbs/example-1.jpg" alt="Page 1 of the sample report, repeated for comparison." loading="lazy" width="760" height="983"></div><p class="small"><b>After.</b> A title, a decision box, a short summary, and the key numbers. The reader knows what to do in seconds.</p></div>
+   </div>
+  </section>
+  <section class="blk" id="glance">
+   <div class="blk-h"><h2>The rules at a glance</h2><span class="tag req">Required</span></div>
+   <p class="intro">If you remember nothing else, remember this table.</p>
+<div class="tblwrap"><table class="tbl stack spec"><thead><tr><th scope="col">What</th><th scope="col">Rule</th><th scope="col">Why</th></tr></thead><tbody><tr><td data-l="What">Page</td><td data-l="Rule">US Letter, 8.5 by 11 in, portrait</td><td data-l="Why">Prints on any office printer without scaling.</td></tr><tr><td data-l="What">Margins</td><td data-l="Rule">1 in on all sides (0.75 in at the smallest)</td><td data-l="Why">Room to hold the page, and nothing gets clipped.</td></tr><tr><td data-l="What">Body text</td><td data-l="Rule">Open Sans, 11 pt, line spacing about 1.25</td><td data-l="Why">Easy on the eyes, and it prints well.</td></tr><tr><td data-l="What">Headings</td><td data-l="Rule">Montserrat Bold, set with the real Heading styles</td><td data-l="Why">Screen readers and the table of contents depend on them.</td></tr><tr><td data-l="What">Logo</td><td data-l="Rule">Top left of page 1, 2.2 in wide (1.75 in at the smallest)</td><td data-l="Why">One clear signature, not one on every page.</td></tr><tr><td data-l="What">Footer</td><td data-l="Rule">District name left, "Page X of Y" right, 10 pt</td><td data-l="Why">Pages stay in order if they are printed or separated.</td></tr><tr><td data-l="What">Tables</td><td data-l="Rule">Header row repeats, numbers on the right, no merged cells</td><td data-l="Why">Readable on paper and with a screen reader.</td></tr><tr><td data-l="What">Charts</td><td data-l="Rule">6.5 in wide, labeled values, caption with a source, alt text</td><td data-l="Why">One clear point, and everyone can get it.</td></tr></tbody></table></div>
+  </section>
+  <section class="blk" id="page">
+   <div class="blk-h"><h2>Page setup</h2><span class="tag req">Required</span></div>
+   <p class="intro">Set the page first, before you type. It is much harder to change later.</p>
+
+   <ul>
+    <li><b>Letter size, portrait.</b> Word: Layout, Size, Letter. Google Docs: File, Page setup, Letter. Use landscape only for one wide table, and put it in its own section.</li>
+    <li><b>Margins.</b> 1 in on all sides. That leaves a 6.5 in wide text column. Never go below 0.75 in. If the report will be hole-punched or bound, add 0.25 in to the left margin.</li>
+    <li><b>One column.</b> Single-column text is easiest to read and easiest for screen readers. Keep lines to about 65 to 75 characters.</li>
+    <li><b>Start a new page</b> for a major section only if the report is long. Short reports flow better without page breaks.</li>
+    <li><b>Set the language.</b> Word: Review, Language, Set Proofing Language. Google Docs: File, Language.</li>
+   </ul>
+  </section>
+  <section class="blk" id="anatomy">
+   <div class="blk-h"><h2>Page 1: logo, title, and the first screen</h2><span class="tag req">Required</span></div>
+   <p class="intro">The top of page 1 does most of the work. Readers decide in seconds whether to keep reading.</p>
+
+   <div class="figure-row"><div class="stage" style="max-width:460px"><svg viewBox="0 0 612 792" role="img" aria-labelledby="pg-t pg-d"><title id="pg-t">Annotated report page</title>
+<desc id="pg-d">A letter-size report page with one-inch margins. The logo is at the top left, then a label, a title, a decision box, a blue Summary heading, body text with bullets, a small table, and a footer with the district name and page number.</desc>
+<rect width="612" height="792" fill="#fff"/>
+<g stroke="#B50027" stroke-width="1" stroke-dasharray="5 5" opacity=".75"><line x1="72" y1="0" x2="72" y2="792"/><line x1="540" y1="0" x2="540" y2="792"/><line x1="0" y1="72" x2="612" y2="72"/><line x1="0" y1="720" x2="612" y2="720"/></g>
+<image href="assets/district/logos/svg/logo-horizontal-color.svg" x="72" y="80" width="158" height="34"/>
+<text x="72" y="148" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.6" fill="#0033A1">SAMPLE REPORT  |  STUDENT SUPPORT</text>
+<text x="72" y="182" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="27" fill="#001F61">Should we add a second</text>
+<text x="72" y="214" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="27" fill="#001F61">tutoring period next fall?</text>
+<rect x="72" y="232" width="228" height="5" fill="#9AA4B8"/>
+<rect x="72" y="252" width="468" height="58" fill="#EEF2FA"/><rect x="72" y="252" width="5" height="58" fill="#0033A1"/>
+<text x="90" y="270" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.4" fill="#0033A1">DECISION NEEDED</text>
+<rect x="90" y="278" width="330" height="6" fill="#141B2D"/><rect x="90" y="292" width="250" height="5" fill="#8C96AB"/>
+<text x="72" y="340" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="19" fill="#0033A1">Summary</text><line x1="72" y1="347" x2="540" y2="347" stroke="#D9DFEA"/>
+<rect x="72" y="362" width="468" height="5" fill="#C9D1E0"/><rect x="72" y="375" width="468" height="5" fill="#C9D1E0"/><rect x="72" y="388" width="281" height="5" fill="#C9D1E0"/>
+<rect x="90" y="410" width="5" height="5" fill="#0033A1"/><rect x="104" y="408" width="420" height="5" fill="#C9D1E0"/><rect x="104" y="421" width="252" height="5" fill="#C9D1E0"/>
+<rect x="90" y="440" width="5" height="5" fill="#0033A1"/><rect x="104" y="438" width="420" height="5" fill="#C9D1E0"/><rect x="104" y="451" width="252" height="5" fill="#C9D1E0"/>
+<text x="72" y="494" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="13" fill="#001F61">Key numbers</text>
+<rect x="72" y="504" width="468" height="20" fill="#E6EBF5"/><line x1="72" y1="524" x2="540" y2="524" stroke="#0033A1" stroke-width="2"/>
+<rect x="80" y="512" width="60" height="5" fill="#001F61"/><rect x="236" y="512" width="60" height="5" fill="#001F61"/><rect x="392" y="512" width="70" height="5" fill="#001F61"/>
+<text x="80" y="548" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="14" fill="#0033A1">352 students</text><text x="236" y="548" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="14" fill="#0033A1">$412,000</text><text x="392" y="548" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="14" fill="#0033A1">$1,170</text>
+<line x1="72" y1="560" x2="540" y2="560" stroke="#D9DFEA"/>
+<line x1="72" y1="728" x2="540" y2="728" stroke="#D9DFEA"/>
+<text x="72" y="745" font-family="Open Sans,Arial,sans-serif" font-size="9" fill="#4A5468">Oxnard Union High School District</text><text x="540" y="745" text-anchor="end" font-family="Open Sans,Arial,sans-serif" font-size="9" fill="#4A5468">Page 1 of 4</text>
+<g><rect x="556" y="22" width="30" height="30" fill="#B50027"/><text x="571" y="43" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">1</text></g><g><rect x="556" y="84" width="30" height="30" fill="#B50027"/><text x="571" y="105" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">2</text></g><g><rect x="556" y="128" width="30" height="30" fill="#B50027"/><text x="571" y="149" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">3</text></g><g><rect x="556" y="254" width="30" height="30" fill="#B50027"/><text x="571" y="275" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">4</text></g><g><rect x="556" y="322" width="30" height="30" fill="#B50027"/><text x="571" y="343" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">5</text></g><g><rect x="556" y="380" width="30" height="30" fill="#B50027"/><text x="571" y="401" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">6</text></g><g><rect x="556" y="500" width="30" height="30" fill="#B50027"/><text x="571" y="521" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">7</text></g><g><rect x="556" y="722" width="30" height="30" fill="#B50027"/><text x="571" y="743" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="17" fill="#fff">8</text></g>
+</svg></div>
+   <div><h3>Anatomy of page 1</h3><ol class="legend-n">
+    <li><span><b>Margins</b>1 in on every side.</span></li>
+    <li><span><b>Logo</b>Top left, full-color horizontal, 2.2 in wide. Keep clear space equal to the height of the capital letters in "OXNARD UNION" on every side.</span></li>
+    <li><span><b>Label and title</b>A small blue label, then a title that asks the question or states the point.</span></li>
+    <li><span><b>Decision box</b>What you need from the reader, the cost, and the deadline. Skip it if there is no decision.</span></li>
+    <li><span><b>Heading</b>Real Heading 1 style, in Oxnard Blue, with a thin rule under it.</span></li>
+    <li><span><b>Body</b>Short paragraphs and bullets. About 11 pt.</span></li>
+    <li><span><b>Table</b>Light header, thin lines.</span></li>
+    <li><span><b>Footer</b>Thin rule, district name left, page number right.</span></li>
+   </ol></div></div>
+   <ul>
+    <li><b>Short reports (under 8 pages)</b> do not need a cover page. Put the logo and title at the top of page 1, then start the content. This saves a page and gets to the point.</li>
+    <li><b>Long reports (8 pages or more)</b> get a cover page: logo at the top, title, subtitle, date, and the author. Then a table of contents, then an executive summary.</li>
+    <li><b>Logo rules.</b> Never stretch, recolor, or add effects. Use the full-color logo on white. Do not add a logo to each page. See the <a href="visual-identity.html#logos">logo library</a>.</li>
+    <li><b>Put the decision first.</b> If you are asking for something, say what it is on page 1. Explain after.</li>
+   </ul>
+  </section>
+  <section class="blk" id="header">
+   <div class="blk-h"><h2>Header and footer</h2><span class="tag req">Required</span></div>
+   <p class="intro">The header and footer help a reader who has only one page in hand.</p>
+
+   <div class="grid g2">
+    <div class="card flat"><h3>Header, pages 2 and on</h3><ul><li>Short title on the left in Montserrat Bold, 10 pt, navy.</li><li>"Sample report | December 10, 2026" on the right in Open Sans, 10 pt, dark gray.</li><li>A thin line (#D9DFEA) under it.</li><li>No header on page 1. The logo and title already sit there.</li></ul></div>
+    <div class="card flat"><h3>Footer, every page</h3><ul><li>A thin line above.</li><li>"Oxnard Union High School District" on the left.</li><li>"Page 3 of 4" on the right, using page-number fields.</li><li>Open Sans, 10 pt, dark gray (#4A5468). Never lighter.</li></ul></div>
+   </div>
+   <p style="margin-top:14px">In Word, check "Different First Page" on the Header and Footer tab. In Google Docs, check "Different first page" in Header and Footer options. Insert page numbers with the built-in tool, not by typing.</p>
+   <p>Leave out clip art, long confidentiality notices, and file paths. If you need a confidentiality line, keep it to one short sentence in the footer.</p>
+  </section>
+  <section class="blk" id="headings">
+   <div class="blk-h"><h2>Heading styles</h2><span class="tag req">Required</span></div>
+   <p class="intro">Headings are the skeleton of the report. Build them with styles and everything else follows.</p>
+<div class="tblwrap"><table class="tbl stack spec"><thead><tr><th scope="col">Style</th><th scope="col">Font</th><th scope="col">Size</th><th scope="col">Color and spacing</th></tr></thead><tbody><tr><td data-l="Style">Title</td><td data-l="Font">Montserrat Bold</td><td data-l="Size">28 pt</td><td data-l="Color and spacing">Navy (#001F61). 6 pt before, 7 pt after.</td></tr><tr><td data-l="Style">Label</td><td data-l="Font">Montserrat Bold, capitals, a little extra letter spacing</td><td data-l="Size">11 pt</td><td data-l="Color and spacing">Oxnard Blue (#0033A1). Above the title.</td></tr><tr><td data-l="Style">Heading 1</td><td data-l="Font">Montserrat Bold</td><td data-l="Size">20 pt</td><td data-l="Color and spacing">Oxnard Blue. 18 pt before, 6 pt after. Thin line under.</td></tr><tr><td data-l="Style">Heading 2</td><td data-l="Font">Montserrat Bold</td><td data-l="Size">14 pt</td><td data-l="Color and spacing">Navy. 14 pt before, 5 pt after.</td></tr><tr><td data-l="Style">Heading 3</td><td data-l="Font">Montserrat Bold</td><td data-l="Size">12 pt</td><td data-l="Color and spacing">Near-black (#141B2D). 10 pt before, 4 pt after.</td></tr><tr><td data-l="Style">Caption</td><td data-l="Font">Open Sans Regular</td><td data-l="Size">10 pt</td><td data-l="Color and spacing">Dark gray (#4A5468). Under tables and charts.</td></tr></tbody></table></div>
+   <ul style="margin-top:16px">
+    <li><b>Use the real styles.</b> Pick Heading 1, Heading 2, and Heading 3 from the styles gallery. Do not make a "heading" by making text big and bold. A screen reader cannot find those, and the table of contents cannot list them.</li>
+    <li><b>Go in order.</b> Heading 1, then Heading 2, then Heading 3. Do not skip a level to get a smaller size.</li>
+    <li><b>Change the style, not the text.</b> To restyle every Heading 1 at once, right-click the style and choose Modify (Word), or format one and choose "Update Heading 1 to match" (Google Docs).</li>
+    <li><b>Write headings that tell the point.</b> "Students who attend tutoring pass more classes" beats "Findings".</li>
+    <li><b>Keep them short.</b> Two lines at most. Use sentence case, not Title Case.</li>
+   </ul>
+  </section>
+  <section class="blk" id="body-text">
+   <div class="blk-h"><h2>Body text</h2><span class="tag req">Required</span></div>
+   <p class="intro">Plain, steady text is what people read. Save the style for headings.</p>
+
+   <ul>
+    <li><b>Font and size.</b> Open Sans, 11 pt. Use 12 pt when readers may be older or reading on paper in dim light.</li>
+    <li><b>Spacing.</b> Line spacing about 1.25. 8 pt after each paragraph. Do not press Enter twice to make space.</li>
+    <li><b>Align left.</b> Do not justify, which makes uneven gaps, and do not center paragraphs.</li>
+    <li><b>Color.</b> Near-black (#141B2D) on white. Never use light gray for body text.</li>
+    <li><b>Keep it short.</b> Sentences of about 20 words or fewer. Paragraphs of about five lines or fewer. Plain words: "use", not "utilize".</li>
+    <li><b>Emphasis.</b> Bold a key phrase. Do not underline (people think it is a link). Avoid italics for long passages. Avoid all capitals.</li>
+    <li><b>Numbers.</b> Say what they mean. "92% of students pass" is better than "92%".</li>
+   </ul>
+  </section>
+  <section class="blk" id="structure">
+   <div class="blk-h"><h2>Summary, decision box, contents, and appendix</h2><span class="tag rec">Recommended</span></div>
+   <p class="intro">Order matters. Put what readers need first, and what only some readers need at the back.</p>
+
+   <ul>
+    <li><b>Summary first.</b> Begin with a summary a busy reader can stop at. For a decision report: what you need, what you found, and what you recommend. Keep it to one page.</li>
+    <li><b>Decision box.</b> Shade a paragraph light blue (#EEF2FA) with a thick Oxnard Blue bar on the left. Use it once, near the top. Build it with paragraph shading and a left border, not a table.</li>
+    <li><b>Table of contents</b> for reports of 8 pages or more. Build it from your headings: Word, References, Table of Contents. Google Docs, Insert, Table of contents. Update it before you send.</li>
+    <li><b>Appendix.</b> Put data notes, long tables, and sources at the end. Title each one "Appendix A. Title" with Heading 1.</li>
+    <li><b>Say where numbers came from.</b> A source line under every table and chart.</li>
+   </ul>
+  </section>
+  <section class="blk" id="lists">
+   <div class="blk-h"><h2>Lists</h2><span class="tag rec">Recommended</span></div>
+   <p class="intro">Lists break up long text and make steps easy to follow.</p>
+
+   <ul><li>Use the real list buttons for bullets and numbers. Typing a dash or a number by hand breaks the spacing for everyone.</li>
+   <li>Bullets when order does not matter. Numbers for steps and rankings.</li>
+   <li>Square bullets in Oxnard Blue. Indent about 0.375 in, with a hanging indent so wrapped lines line up.</li>
+   <li>Two levels at most. Keep each item to one or two lines.</li>
+   <li>Lead with a bold phrase when it helps scanning, as in the summary of the sample report.</li></ul>
+  </section>
+  <section class="blk" id="tables">
+   <div class="blk-h"><h2>Tables</h2><span class="tag req">Required</span></div>
+   <p class="intro">A table should answer "which one?" or "how many?" without a lot of reading.</p>
+
+   <ul>
+    <li><b>Header row.</b> Light blue fill (#E6EBF5), navy Montserrat Bold text, and a 1.5 pt Oxnard Blue line under it.</li>
+    <li><b>Repeat the header row.</b> Word: Table Layout, Repeat Header Rows. Google Docs: Table properties, "Pin header rows". Long tables then keep their labels on every page.</li>
+    <li><b>Do not let a row split across pages.</b> Word: Table Layout, Properties, Row, and uncheck "Allow row to break across pages".</li>
+    <li><b>Text.</b> Open Sans 11 pt (10 pt at the smallest). Cell padding about 0.08 in top and bottom.</li>
+    <li><b>Align.</b> Text left. Numbers right, with units in the header, like "Cost per year".</li>
+    <li><b>Lines.</b> Thin horizontal lines only (#D9DFEA). No vertical lines or heavy boxes.</li>
+    <li><b>Total or key row.</b> Bold, with a light fill. Also say it in words, like "(recommended)", so color is not the only clue.</li>
+    <li><b>No merged or split cells,</b> no blank rows used for spacing, and no tables used for layout.</li>
+    <li><b>Caption and alt text.</b> "Table 1. Title. Source: ..." under the table. In Word, right-click, Table Properties, Alt Text, and give a one-sentence summary.</li>
+    <li><b>Keep it on one page</b> if you can. Use "Keep with next" so the table stays with its caption.</li>
+   </ul>
+   <p class="small muted">Look at Table 2 in the sample report: it compares three options on five facts, and marks the recommended option in words.</p>
+  </section>
+  <section class="blk" id="charts">
+   <div class="blk-h"><h2>Charts and figures</h2><span class="tag req">Required</span></div>
+   <p class="intro">A chart earns its space when it makes the point faster than a sentence.</p>
+
+   <ul>
+    <li><b>One chart, one point.</b> Write the point in the heading or the sentence just above the chart.</li>
+    <li><b>Size.</b> 6.5 in wide to fit the text column, and about 3 to 3.5 in tall. Put it in line with text so it stays with its caption.</li>
+    <li><b>Colors.</b> Oxnard Blue (#0033A1) for what matters and Blue Tint 60% (#99ADD9) for the rest. Add red only to flag one problem. No 3D and no shadows.</li>
+    <li><b>Label the data.</b> Put values on the bars. Add the unit. Keep gridlines pale. Start bars at zero.</li>
+    <li><b>Type.</b> Chart text at least 10 pt at print size. Axis and legend labels in Open Sans.</li>
+    <li><b>Prints in black and white.</b> Blue and light blue differ in lightness, so they stay distinct on a gray printer. Test by printing in grayscale, or look at the PDF in gray.</li>
+    <li><b>Caption.</b> "Figure 1. What the chart shows. Source: ...", 10 pt, directly under the chart.</li>
+    <li><b>Alt text.</b> Give the takeaway and the key numbers. Example: "Bar chart of the share of students passing. Students who attended 10 or more sessions passed at 84 percent in math, against 71 percent for the rest."</li>
+    <li><b>Make it from real data.</b> Build the chart in Google Sheets or Excel, then paste it as a picture or linked chart at 200 dpi or higher. Keep the data in an appendix if readers may want it.</li>
+   </ul>
+   <p class="small muted">See the <a href="guide-presentations.html#charts">chart guide for slides</a> for how to choose the right chart type. The same rules apply on paper.</p>
+  </section>
+  <section class="blk" id="access">
+   <div class="blk-h"><h2>Accessibility</h2><span class="tag req">Required</span></div>
+   <p class="intro">Most of accessibility is just building the document properly. The checker only confirms it.</p>
+
+   <ol class="steps-n">
+    <li><span><b>Use real styles</b> for headings, lists, and captions.</span></li>
+    <li><span><b>Add alt text</b> to every picture, chart, and table that carries meaning. Mark decoration as decorative.</span></li>
+    <li><span><b>Write descriptive link text.</b> "Read the 2026-27 bell schedule", not "click here". Keep links underlined and blue.</span></li>
+    <li><span><b>Do not rely on color alone.</b> Pair color with a word, a symbol, or bold.</span></li>
+    <li><span><b>Check contrast.</b> Dark text on white, or white on Oxnard Blue or navy. See the <a href="colors.html#accessible">tested pairs</a>.</span></li>
+    <li><span><b>Set the document title and language.</b> Word: File, Info, Title. Google Docs: File, Language.</span></li>
+    <li><span><b>Run the checker.</b> Word: Review, Check Accessibility. Fix everything under Errors. Google Docs has no built-in checker, so use the checklist below.</span></li>
+    <li><span><b>Export a tagged PDF.</b> Word: Save As, PDF, Options, check "Document structure tags for accessibility". Google Docs: File, Download, PDF, then check the result in Adobe Acrobat if the report is important.</span></li>
+    <li><span><b>Post a web page instead of a PDF</b> whenever you can. Never post a scan of a printed report.</span></li>
+   </ol>
+   <p class="small muted">The target is WCAG 2.1 Level AA. See the full <a href="accessibility.html#documents">documents and PDFs guidance</a>.</p>
+  </section>
+  <section class="blk" id="spanish">
+   <div class="blk-h"><h2>English and Spanish</h2><span class="tag rec">Recommended</span></div>
+   <p class="intro">Your report is for everyone in our community.</p>
+
+   <ul>
+    <li>Reports for families go out in English and Spanish. Give both languages equal weight: same layout, same type size, same details.</li>
+    <li>Make a separate Spanish file from the same template. Do not squeeze both languages onto one page.</li>
+    <li>Spanish runs about 20 percent longer than English. Leave room in tables and headings.</li>
+    <li>Set the proofing language of the Spanish file to Spanish (United States) so screen readers pronounce it correctly.</li>
+    <li>Use professional or district-approved translation, and have a fluent speaker review machine translation. See <a href="writing.html">writing and voice</a>.</li>
+   </ul>
+  </section>
+  <section class="blk" id="checklist">
+   <div class="blk-h"><h2>Before you send</h2><span class="tag req">Required</span></div>
+   <p class="intro">Tick each box. Print it and keep it nearby.</p>
+<ul class="check"><li><input type="checkbox" id="r0"><label for="r0">The page is US Letter, portrait, with 1 in margins.</label></li><li><input type="checkbox" id="r1"><label for="r1">The logo is on page 1 only, at least 1.75 in wide, not stretched, with clear space.</label></li><li><input type="checkbox" id="r2"><label for="r2">The title says the point, and the decision (if any) is on page 1.</label></li><li><input type="checkbox" id="r3"><label for="r3">Headings use the real Heading 1, 2, and 3 styles, in order.</label></li><li><input type="checkbox" id="r4"><label for="r4">Body text is Open Sans 11 pt, left aligned, with short paragraphs.</label></li><li><input type="checkbox" id="r5"><label for="r5">Pages 2 and on have a header, and every page has a footer with Page X of Y.</label></li><li><input type="checkbox" id="r6"><label for="r6">Lists use the real list buttons.</label></li><li><input type="checkbox" id="r7"><label for="r7">Tables have a repeating header row, numbers on the right, and no merged cells.</label></li><li><input type="checkbox" id="r8"><label for="r8">Every table and chart has a caption and a source.</label></li><li><input type="checkbox" id="r9"><label for="r9">Every chart has alt text and labeled values, and prints clearly in gray.</label></li><li><input type="checkbox" id="r10"><label for="r10">No meaning depends on color alone.</label></li><li><input type="checkbox" id="r11"><label for="r11">Links have descriptive text.</label></li><li><input type="checkbox" id="r12"><label for="r12">The document title and language are set.</label></li><li><input type="checkbox" id="r13"><label for="r13">The accessibility checker shows no errors.</label></li><li><input type="checkbox" id="r14"><label for="r14">I exported a tagged PDF, or I posted a web page.</label></li><li><input type="checkbox" id="r15"><label for="r15">Photos are cleared for media release, and no student data is shown.</label></li><li><input type="checkbox" id="r16"><label for="r16">The Spanish version is ready if this is for families.</label></li></ul><div class="printbar"><button class="btn sm" type="button" data-print>Print this checklist</button></div>
+  </section>
+
+ </div>
+</div>
+<script>
+
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)}));
+});
+</script>
+</main>
+<footer class="ftr">
+ <div class="wrap cols">
+  <div>
+   <h4>OUHSD Brand Center</h4>
+   <p class="small muted">Everything you need to represent our district and schools consistently, accurately and accessibly.</p>
+   <p class="small"><b>Brand owner:</b> OUHSD Communications<br><b>Contact:</b> Teo Lopez, Web and Multimedia Coordinator<br><button class="copy" data-copy="teo.lopez@oxnardunion.org">teo.lopez@oxnardunion.org</button></p>
+   <p class="small muted">Last updated December 10, 2026</p>
+  </div>
+  <div>
+   <h4>Get help</h4>
+   <ul class="small">
+    <li><a href="support.html#request">Request brand support</a></li>
+    <li><a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20design%20review%20request">Ask for a design review</a></li>
+    <li><a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20request%20an%20update">Request an update</a></li>
+    <li><a href="mailto:teo.lopez@oxnardunion.org?subject=Brand%20Center%3A%20outdated%20asset%20report">Report an outdated asset</a></li>
+    <li><a href="../index.html">Communications Hub</a></li>
+   </ul>
+  </div>
+  <div>
+   <h4>Legend</h4>
+   <ul class="small legend" style="display:grid;gap:8px">
+    <li><span class="tag req">Required</span> Must be followed</li>
+    <li><span class="tag rec">Recommended</span> Preferred practice</li>
+    <li><span class="tag ava">Available</span> Optional resource</li>
+    <li><span class="tag draft">Draft</span> Pending review</li>
+   </ul>
+  </div>
+ </div>
+</footer>
+<script src="assets/schools.js"></script>
+<script src="assets/bc.js"></script>
+</body>
+</html>

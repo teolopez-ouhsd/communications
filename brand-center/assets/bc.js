@@ -159,6 +159,17 @@ const G=[
  ['Full Pacifica style guide','/Pacifica-Brand-Style-Guide/','pacifica full style guide videos tester']
 ];
 [['flyer','Create a flyer: step by step','flyer flier poster event print canva'],['social','Create a social post: step by step','social instagram facebook post story'],['presentation','Build a presentation: step by step','presentation slides powerpoint google slides deck'],['letter','Write a letter or document: step by step','letter document memo letterhead pdf'],['apparel','Order apparel: step by step','apparel shirt hoodie merchandise vendor embroidery uniform'],['signage','Make a sign or banner: step by step','sign signage banner vendor'],['video','Make a video: step by step','video youtube reel'],['web','Add website content: step by step','website web page'],['event','Plan graduation or an event: step by step','graduation event ceremony commencement program'],['athletics','Make an athletics graphic: step by step','athletics sports football game day']].forEach(([id,t,kw])=>G.push([t,'index.html?task='+id+'#create',kw]));
+G.push(['Build a presentation without a template','guide-presentations.html','guide presentation slides no template logo footer headings tables charts accessibility checklist powerpoint google slides'],
+ ['Slide logo placement and footer','guide-presentations.html#logo','slide logo footer placement bottom right size'],
+ ['Charts: how to build an accessible chart','guide-presentations.html#charts','chart graph bar line alt text color blind data'],
+ ['Slide tables','guide-presentations.html#tables','table header row alignment readable'],
+ ['Presentation checklist','guide-presentations.html#checklist','checklist print slides before you share'],
+ ['Build an 8.5 x 11 report without a template','guide-reports.html','guide report word google docs letter page margins headings no template'],
+ ['Sample report (decision report)','guide-reports.html#example','example sample report decision docx pdf buy in'],
+ ['Report headings and styles','guide-reports.html#headings','heading styles word google docs title'],
+ ['Report tables and charts','guide-reports.html#tables','report table chart caption alt text'],
+ ['Accessible PDF export (tagged)','guide-reports.html#access','tagged pdf accessibility word google docs checker'],
+ ['Report checklist','guide-reports.html#checklist','checklist print report before you send']);
 G.forEach(([t,href,kw])=>add({k:'Guide',t,href,ic:'doc',kw}));
 // Schools
 (window.BC_SCHOOLS||[]).forEach(s=>add({k:'School',t:s.name,d:s.live?'School brand center':'School brand center coming soon',href:'schools/'+(s.live?s.slug+'.html':'index.html#'+s.slug),ic:'school',kw:'school campus colors logos mascot '+s.name+' '+(s.mascot||'')+' '+(s.kw||'')}));
