@@ -82,7 +82,7 @@
  <div class="meta"><span>12 sections</span><span>One-page checklist</span><span>Updated December 10, 2026</span></div>
 </div></header>
 <div class="wrap layout">
- <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#glance">Rules at a glance</a><a href="#setup">Slide setup</a><a href="#logo">Logo</a><a href="#footer">Footer</a><a href="#type">Headings and type</a><a href="#color">Color and contrast</a><a href="#lists">Lists</a><a href="#tables">Tables</a><a href="#charts">Charts</a><a href="#images">Photos</a><a href="#links">Links and buttons</a><a href="#access">Accessibility check</a><a href="#checklist">Checklist</a></nav>
+ <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#glance">Rules at a glance</a><a href="#setup">Slide setup</a><a href="#logo">Logo</a><a href="#footer">Footer</a><a href="#type">Headings and type</a><a href="#color">Color and contrast</a><a href="#lists">Lists</a><a href="#tables">Tables</a><a href="#charts">Charts</a><a href="#images">Photos</a><a href="#links">Links and buttons</a><a href="#access">Accessibility check</a><a href="#ai-prompt">AI prompt</a><a href="#checklist">Checklist</a></nav>
  <div>
 <div class="callout" style="margin:8px 0 24px"><b>Use a template when you can.</b> The <a href="presentations.html">presentation templates</a> already follow every rule on this page, so there is less to remember. Use this guide when you need to build a deck from scratch, or when you are checking a deck someone else made.</div>
   <section class="blk" id="glance">
@@ -306,6 +306,85 @@
    </ol>
    <p class="small muted">The target is WCAG 2.1 Level AA. See the full <a href="accessibility.html">accessibility page</a>.</p>
   </section>
+  <section class="blk" id="ai-prompt">
+   <div class="blk-h"><h2>Use an AI tool to draft the words</h2><span class="tag ava">Available</span></div>
+   <p class="intro">Want help writing your presentation? Copy this prompt into the AI tool you use. It tells the tool to follow Oxnard Union rules for structure, plain language, charts, and accessibility.</p>
+
+   <div class="card flat">
+    <p><button class="btn sm" type="button" data-aiprompt="I am a staff member at Oxnard Union High School District in Oxnard, California. Help me plan the words for a slide presentation. I will paste my notes below. Draft the content only. I will build the slides myself in PowerPoint or Google Slides.
+
+Follow these rules.
+
+STRUCTURE
+- One idea per slide. Give each slide a headline that states the point, in sentence case, about 8 words or fewer.
+- Put a short label of 2 or 3 words above each headline, like &quot;Chart&quot; or &quot;The decision&quot;.
+- Use no more than 30 to 40 words of body text per slide.
+- Lists have five items or fewer, about 12 words each, with two levels at most.
+- Start with the point or the decision, then the evidence, then next steps.
+
+WRITING
+- Plain language at about an 8th-grade reading level.
+- Use &quot;Oxnard Union&quot; instead of any acronym for the district.
+- Do not use em dashes.
+- Do not invent facts, numbers, or sources. If something is missing, write [NEEDED: what is missing].
+
+TABLES AND CHARTS
+- For each chart, tell me: the chart type (bar, line, or one stacked bar only), the one-sentence takeaway to use as the slide headline, the values to label, a source note for the footer, and alt text (2 sentences that give the takeaway and the key numbers).
+- For each table, keep it to about five columns and seven rows. Put anything longer in an appendix slide.
+
+ACCESSIBILITY
+- Give every slide a unique title.
+- Write alt text for every image and chart.
+- Use descriptive link text, not &quot;click here&quot;.
+
+OUTPUT
+- Give me one block per slide: Label, Headline, Body, Chart or table notes, Alt text, Footer source note.
+- List any open questions for me at the end.
+
+MY NOTES AND DATA:
+[Paste your notes, numbers, audience, and the decision you need here.]">Copy the prompt</button></p>
+    <details class="acc"><summary>Read the prompt before you copy it</summary><pre style="white-space:pre-wrap;font-family:var(--mono, monospace);font-size:13px;line-height:1.5;margin:12px 0 0">I am a staff member at Oxnard Union High School District in Oxnard, California. Help me plan the words for a slide presentation. I will paste my notes below. Draft the content only. I will build the slides myself in PowerPoint or Google Slides.
+
+Follow these rules.
+
+STRUCTURE
+- One idea per slide. Give each slide a headline that states the point, in sentence case, about 8 words or fewer.
+- Put a short label of 2 or 3 words above each headline, like &quot;Chart&quot; or &quot;The decision&quot;.
+- Use no more than 30 to 40 words of body text per slide.
+- Lists have five items or fewer, about 12 words each, with two levels at most.
+- Start with the point or the decision, then the evidence, then next steps.
+
+WRITING
+- Plain language at about an 8th-grade reading level.
+- Use &quot;Oxnard Union&quot; instead of any acronym for the district.
+- Do not use em dashes.
+- Do not invent facts, numbers, or sources. If something is missing, write [NEEDED: what is missing].
+
+TABLES AND CHARTS
+- For each chart, tell me: the chart type (bar, line, or one stacked bar only), the one-sentence takeaway to use as the slide headline, the values to label, a source note for the footer, and alt text (2 sentences that give the takeaway and the key numbers).
+- For each table, keep it to about five columns and seven rows. Put anything longer in an appendix slide.
+
+ACCESSIBILITY
+- Give every slide a unique title.
+- Write alt text for every image and chart.
+- Use descriptive link text, not &quot;click here&quot;.
+
+OUTPUT
+- Give me one block per slide: Label, Headline, Body, Chart or table notes, Alt text, Footer source note.
+- List any open questions for me at the end.
+
+MY NOTES AND DATA:
+[Paste your notes, numbers, audience, and the decision you need here.]</pre></details>
+   </div>
+   <h3 style="margin-top:18px">How to use it</h3>
+   <ol class="steps-n">
+    <li><span><b>Copy the prompt</b> and paste it into ChatGPT, Gemini, Claude, or the AI tool your school or office has approved.</span></li>
+    <li><span><b>Replace the last line</b> with your own notes, numbers, audience, and the decision you need. Add anything else you want, like the length or the person who will read it.</span></li>
+    <li><span><b>Read what comes back.</b> Check every number, name, and date against your source. AI tools can make things up. Fill in any [NEEDED] spots yourself.</span></li>
+    <li><span><b>Build the presentation yourself</b> using the rules on this page. The prompt covers the words. This guide covers the look.</span></li>
+   </ol>
+   <div class="callout"><b>Protect student information.</b> Never paste student names, ID numbers, grades, health or discipline details, or anything else private into an AI tool unless the district has approved that tool for it. Use totals and made-up examples instead. Follow the district's technology and AI use guidelines.</div>
+  </section>
   <section class="blk" id="checklist">
    <div class="blk-h"><h2>Before you share</h2><span class="tag req">Required</span></div>
    <p class="intro">Tick each box. Print it and keep it by your desk if that helps.</p>
@@ -315,7 +394,7 @@
  </div>
 </div>
 <script>
-
+document.querySelectorAll('[data-aiprompt]').forEach(b=>b.addEventListener('click',async()=>{const t=b.dataset.aiprompt;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}try{BC.say('Prompt copied')}catch(_){}b.textContent='Copied';setTimeout(()=>b.textContent='Copy the prompt',2000)}));
 document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)}));
 });

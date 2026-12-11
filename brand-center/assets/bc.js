@@ -169,6 +169,8 @@ G.push(['Build a presentation without a template','guide-presentations.html','gu
  ['Report headings and styles','guide-reports.html#headings','heading styles word google docs title'],
  ['Report tables and charts','guide-reports.html#tables','report table chart caption alt text'],
  ['Accessible PDF export (tagged)','guide-reports.html#access','tagged pdf accessibility word google docs checker'],
+ ['AI prompt for drafting a report','guide-reports.html#ai-prompt','ai prompt chatgpt gemini claude copilot draft report copy paste'],
+ ['AI prompt for drafting a presentation','guide-presentations.html#ai-prompt','ai prompt chatgpt gemini claude copilot draft slides copy paste'],
  ['Report checklist','guide-reports.html#checklist','checklist print report before you send']);
 G.forEach(([t,href,kw])=>add({k:'Guide',t,href,ic:'doc',kw}));
 // Schools
